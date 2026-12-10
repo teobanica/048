@@ -1,0 +1,903 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={On quantum group actions with hyperfinite fixed points},pdfauthor={Claude 5.5, GPT 6.2 and Teo 2.1}}
+\urlstyle{same}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{mainq}{Question}
+\theoremstyle{definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{example}[thm]{Example}
+\title{On quantum group actions with hyperfinite fixed points}
+\author{Claude 5.5, GPT 6.2 and Teo 2.1}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study minimal actions of compact quantum groups on finite factors with hyperfinite fixed points. We deform an outer action of a countable group $\Gamma$ on the hyperfinite factor $R$ by a unitary cocycle supported on a finite or abelian subgroup. The resulting discrete quantum group acts strictly outerly on $R$, with the same crossed product. This gives a hyperlinear discrete quantum group which is nonclassical and acts strictly outerly on $R$ although its compact dual has no inner faithful model in $R$. We also obtain closure under free products by applying Vaes's generic freeness theorem to bimodules. We relate the action problem to fixed point subfactors, Hopf images and dual cocycle actions, and show that an inner faithful model in $R$ implies Kirchberg's factorization property.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $R$ be the hyperfinite factor of type ${\rm II}_1$. The problem of determining the possible values of the index of irreducible subfactors of $R$ goes back to Jones \cite{jon}. One construction uses a compact group acting on a finite dimensional Markov inclusion $B_0\subset B_1$ and minimally on a ${\rm II}_1$ factor $P$. Under the fixed center conditions $Z(B_i)\cap B_i^G=\mathbb C$, Wassermann's construction \cite{was} gives the subfactor
+\[
+(B_0\otimes P)^G\subset(B_1\otimes P)^G.
+\]
+For a compact quantum group, which throughout will be of Kac type, meaning that its Haar state is a trace, the same construction uses an anticoaction on the finite dimensional side \cite{ba3}. The index is an integer, and the higher relative commutants are computed from the finite dimensional Jones tower. The subfactor is hyperfinite precisely when $P^G$ is hyperfinite. Thus the same finite dimensional data can have a hyperfinite realization even when the ambient factor $P$ is not hyperfinite.
+
+For a compact group, minimal actions on $R$ with hyperfinite fixed points exist by infinite tensor product constructions, and are unique up to conjugacy by Masuda and Tomatsu \cite{mto}. For a discrete group $\Gamma$, an outer Bernoulli shift on $R$ gives a minimal dual action on $R\rtimes\Gamma$ with fixed points $R$. For compact quantum groups, free product constructions provide minimal actions, but the fixed point factors obtained in this way need not be hyperfinite \cite{ba3,ued}. Throughout, compact quantum groups have countably many irreducibles, and the von Neumann algebras under consideration have separable predual.
+
+We formulate the existence question in 3 versions.
+
+\begin{mainq}
+Given a compact quantum group $G$, with discrete dual $\widehat G$:
+\begin{enumerate}
+\item Does $G$ act minimally on a ${\rm II}_1$ factor $P$, with $P^G$ hyperfinite?
+
+\item Does $\widehat G$ have a strictly outer cocycle action on $R$?
+
+\item Does $\widehat G$ have a strictly outer action on $R$?
+\end{enumerate}
+\end{mainq}
+
+Crossing $R$ by a strictly outer action gives a minimal dual action with fixed points $R$, so (3) implies (1). Crossing by a strictly outer cocycle action has the same effect. Conversely, unitary eigenmatrices for a minimal action reconstruct a cocycle action on its fixed algebra, as in Masuda and Tomatsu \cite{mto}. Thus (1) and (2) are equivalent. For (3) it suffices to find one strictly outer cocycle action whose cocycle can be removed. When the dual is amenable, Masuda and Tomatsu give the stronger conclusion that the cocycle of a given free cocycle action on $R$ can be removed.
+
+The general existence problem is open. Vaes \cite{vae} obtained strictly outer actions on $R$ for discrete groups, amenable discrete quantum groups, and discrete quantum groups admitting a faithful corepresentation in $R$. The generating-morphism criterion of Joziak, Kasprzak and Soltan \cite{jks} identifies the last condition with inner faithfulness in the sense of \cite{bbi}.
+
+\begin{mainthm}
+A corepresentation of $\widehat G$ in $R$ is faithful precisely when its representation $\pi:C(G)\to R$ is inner faithful. In this case $\widehat G$ acts strictly outerly on $R$. The dual action on $P=R\rtimes\widehat G$ is minimal, with $P^G=R$, and every compatible Markov inclusion satisfying the fixed center conditions has a hyperfinite realization using this $P$.
+\end{mainthm}
+
+Vaes's scalar cocycle construction \cite{vae} and the transport of minimal actions under monoidal equivalence by De Rijdt and Vander Vennet \cite{drv} also apply here. Write $G^\Omega$ for the compact dual obtained by twisting $\widehat\Delta$ to $\Omega\widehat\Delta(\cdot)\Omega^*$. On a given finite factor the correspondence between cocycle actions has a simple formula. A twist by $\Omega$ replaces the cocycle $w$ by $w(1\otimes\Omega^*)$ and preserves the block maps of the action. This gives the following version of the model criterion.
+
+\begin{mainthm}
+The versions (1) and (2) of the Question are invariant under twisting by unitary 2-cocycles on $\widehat G$. In particular, if $C(G^\Omega)$ has an inner faithful representation in $R$, for such a 2-cocycle $\Omega$, then $\widehat G$ has a strictly outer cocycle action on $R$, and $G$ acts minimally on a ${\rm II}_1$ factor $P$ with $P^G=R$.
+\end{mainthm}
+
+Our main construction starts with an outer action $\Gamma\curvearrowright R$ and its dual coaction on $R\rtimes\Gamma$. We twist the coproduct on the group von Neumann algebra itself. The support of the cocycle determines where to look for the new fixed algebra.
+
+\begin{mainthm}
+Let $\Gamma$ be a countable group, $H\subset\Gamma$ a finite or abelian subgroup, and $J\in L(H)\bar\otimes L(H)$ a unitary $2$-cocycle for the group coproduct. The compact quantum group $(L(\Gamma),J\Delta(\cdot)J^*)$ has a discrete dual $\Gamma_J$ which acts strictly outerly on $R$. For every outer action $\Gamma\curvearrowright R$, the new action can be chosen with crossed product $R\rtimes\Gamma$.
+\end{mainthm}
+
+Finite nonabelian subgroups are allowed here, as are measurable cocycles on the dual of an infinite abelian subgroup. For finite $H$ the fixed factor lies between $R^H$ and $R\rtimes H$, with index $|H|$ on both sides. For finite abelian $H$ we also describe it by a finite group action. The theorem gives a hyperlinear, nonclassical discrete quantum group acting strictly outerly on $R$ for which no inner faithful model in $R$ exists. The example uses a group of Thom \cite{thom} and a twist on $\mathbb Z_2^2$.
+
+There is also a way to combine actions without constructing a new model. Conjugation of one action by an automorphism of $R$ conjugates the associated fusion algebra of bimodules. Applying a theorem of Vaes \cite{vfree} gives the following closure result.
+
+\begin{mainthm}
+The class of discrete quantum groups acting strictly outerly on $R$ is closed under discrete quantum subgroups, finite direct products and countable free products. Given strictly outer actions of $2$ such quantum groups, a generic conjugation of the second action in $Aut(R)$ makes their free product action strictly outer.
+\end{mainthm}
+
+Residual finiteness supplies further examples. Falguières and Raum \cite{fra} obtained the strictly outer action for maximally almost periodic discrete quantum groups. Kitamura \cite{kit} constructs outer actions on UHF algebras which extend to $R$, and obtains the Temperley-Lieb conclusion below. The residual finiteness results of Brannan, Chirvasitu and Freslon \cite{bcf} and of Chirvasitu \cite{ch1,ch2} give the following applications.
+
+\begin{mainthm}
+For $N\geq1$ and $s\in\mathbb N\cup\{\infty\}$, the duals of the quantum groups $S_N^+$, $O_N^+$, $U_N^+$ and $H_N^{s+}$ act strictly outerly on $R$, so all $3$ versions of the Question have positive answers for them. In particular, the Temperley-Lieb standard invariant at every integer index $N\geq4$ is realized by a hyperfinite subfactor.
+\end{mainthm}
+
+Finite commuting squares with rational entries for the integer-index conclusion are given in \cite{cl}. We finish with a necessary condition on models. On the full algebra $C(G)$ we use the amenable-trace formulation of Kirchberg's factorization property (F) from Bhattacharya, Brannan, Chirvasitu and Wang \cite{bbcw}.
+
+\begin{mainthm}
+If $C(G)$ has an inner faithful representation in $R$, then its Haar trace is amenable and $L^\infty(G)$ embeds trace preservingly in $R^\omega$. For a discrete dual with property (T), existence of an inner faithful representation in $R$ is equivalent to residual finiteness.
+\end{mainthm}
+
+Hyperlinearity alone does not give a model. The basic example is a group constructed by Thom \cite{thom}, as a quotient of a group of block upper triangular matrices over the Laurent polynomial ring $\mathbb F_2[t,t^{-1}]$, with diagonal block in $SL_3$, by a central subgroup. This group is finitely generated and has property (T), and it is locally embeddable into finite groups, hence sofic and hyperlinear. However, it is not residually finite, and so by Kirchberg's theorem for Kazhdan groups \cite{kir} it has no faithful unitary representation in $R$. By the embedding theorem of Schupp \cite{sch}, Thom's group sits inside a simple group generated by 2 elements of orders $2$ and $3$, and this gives a quantum subgroup of $S_5^+$, with orbits of sizes $2$ and $3$, having no inner faithful representation in $R$.
+
+The paper is organized as follows. Sections 1--6 develop the fixed point construction and the model criteria. Sections 7 and 8 give the twisted actions and the free product theorem. Sections 9 and 10 treat residual finiteness, the obstructions to models, and the remaining questions.
+
+\section{Quantum groups and Hopf images}
+\label{sec:cqg}
+
+We use the compact quantum groups of Woronowicz \cite{wo1,wo2}. Such a quantum group $G$ comes with a unital C$^*$-algebra $C(G)$ and a comultiplication $\Delta:C(G)\to C(G)\otimes C(G)$, and is described by its finite dimensional unitary corepresentations. We denote by ${\rm Irr}(G)$ the set of irreducible corepresentations, we choose a representative $u^\alpha\in M_{d_\alpha}(C(G))$ for each $\alpha\in{\rm Irr}(G)$, and we denote by $Pol(G)$ the dense $*$-algebra spanned by the coefficients $u^\alpha_{ij}$. This is a Hopf $*$-algebra, with
+\[
+\Delta(u^\alpha_{ij})=\sum_ku^\alpha_{ik}\otimes u^\alpha_{kj},\qquad \varepsilon(u^\alpha_{ij})=\delta_{ij},\qquad S(u^\alpha_{ij})=(u^\alpha_{ji})^*.
+\]
+
+We assume that ${\rm Irr}(G)$ is countable, which is the case for the compact matrix quantum groups. The Haar state $h$ satisfies $h(u^\alpha_{ij})=0$ for $\alpha\neq1$, and the coefficients $u^\alpha_{ij}$ with $\alpha\in{\rm Irr}(G)$ form a linear basis of $Pol(G)$. We always use the full C$^*$-algebra $C(G)$, which is the enveloping C$^*$-algebra of $Pol(G)$, and we denote by $L^\infty(G)$ the von Neumann algebra obtained from $Pol(G)$ by the GNS construction with respect to $h$.
+
+As explained in the introduction, all our compact quantum groups are assumed to have a tracial Haar state $h$, or equivalently to satisfy $S^2=id$. Thus $S$ is a $*$-antiautomorphism of $Pol(G)$, which extends to $C(G)$. The main examples that we have in mind are the free quantum groups of Wang \cite{wa1,wa2}, namely the quantum permutation group $S_N^+$, the free orthogonal group $O_N^+$ and the free unitary group $U_N^+$, along with the quantum reflection groups $H_N^{s+}$, see \cite{bcf}. All these quantum groups have tracial Haar states.
+
+The discrete dual $\widehat G$ is described by the von Neumann algebra $l^\infty(\widehat G)=\bigoplus_\alpha M_{d_\alpha}$, with the sum taken in the $l^\infty$ sense, and by the unitary $W=\bigoplus_\alpha u^\alpha$, which is a multiplier of $c_0(\widehat G)\otimes C(G)$, and which satisfies $(id\otimes\Delta)W=W_{12}W_{13}$. For a linear form $\varphi$ on $Pol(G)$ we write
+\[
+\widehat\varphi=(id\otimes\varphi)W=\bigoplus_\alpha(\varphi(u^\alpha_{ij}))_{ij}\in\prod_\alpha M_{d_\alpha}.
+\]
+This identifies the algebraic dual of $Pol(G)$ with $\prod_\alpha M_{d_\alpha}$, and we have $\widehat{\varphi*\psi}=\widehat\varphi\widehat\psi$, where $\varphi*\psi=(\varphi\otimes\psi)\Delta$ is the convolution.
+
+We now recall the notion of Hopf image from \cite{bbi}. Given a representation $\pi:C(G)\to B$, there is a smallest quantum subgroup $H\subset G$ such that $\pi$ factorizes through $C(G)\to C(H)$, and $\pi$ is called inner faithful when $H=G$. Inner linear Hopf algebras, meaning those having an inner faithful finite dimensional representation, were studied in \cite{abi}. In our setting, the Hopf image can be computed with words, as follows. We set $\pi^\circ=\pi$, and $\pi^\bullet=\pi\circ S$, viewed as a representation with values in the opposite algebra $B^{opp}$. For a word $w=w_1\ldots w_k$ with $w_i\in\{\circ,\bullet\}$ we set
+\[
+\pi^w=(\pi^{w_1}\otimes\ldots\otimes\pi^{w_k})\Delta^{(k)}:Pol(G)\to B^{w_1}\otimes\ldots\otimes B^{w_k},
+\]
+where $B^\circ=B$ and $B^\bullet=B^{opp}$, with the convention $\pi^\emptyset=\varepsilon$. Each $\pi^w$ is a $*$-representation of $Pol(G)$, and for words $w,w'$ we have $(\pi^w\otimes\pi^{w'})\Delta=\pi^{ww'}$.
+
+\begin{thm}\label{thm:hopfimage}
+Let $\pi:C(G)\to B$ be a representation, and set
+\[
+J=\big\{x\in Pol(G)\,\big|\,\pi^w(x)=0\ \text{for any word}\ w\big\}.
+\]
+Then $J$ is the largest Hopf $*$-ideal of $Pol(G)$ contained in $\ker\pi$, and so $\pi$ is inner faithful precisely when $J=\{0\}$. Moreover, if $v\in M_d(Pol(G))$ is a unitary corepresentation and $\xi\in\mathbb C^d$ satisfies $\sum_j\pi(v_{ij})\xi_j=\xi_i$ for any $i$, then $\sum_jv_{ij}\xi_j-\xi_i\in J$ for any $i$.
+\end{thm}
+
+\begin{proof}
+Each $\pi^w$ being a $*$-representation, $J$ is a $*$-ideal. The empty word gives $\varepsilon(J)=0$, and the word $\circ$ gives $J\subset\ker\pi$. For the antipode, since $S$ is antimultiplicative with $\Delta S=(S\otimes S)\Delta^{opp}$ and $S^2=id$, the map $\pi^w\circ S$ is, up to a flip of the tensor factors, the representation $\pi^{\bar w}$, where $\bar w$ is obtained from $w$ by reversing the order and switching the colors. Thus $S(J)\subset J$.
+
+Let $q:Pol(G)\to Pol(G)/J$ be the quotient map, and let $x\in J$. There is a finite dimensional subcoalgebra $C\subset Pol(G)$, spanned by the coefficients of finitely many irreducible corepresentations, such that $x\in C$ and $\Delta(x)\in C\otimes C$. Since $C/(C\cap J)$ is finite dimensional, there are finitely many words $w_1,\ldots,w_m$ such that $\oplus_r\pi^{w_r}$ is injective on $C/(C\cap J)$. Now $(\pi^{w_r}\otimes\pi^{w_s})\Delta(x)=\pi^{w_rw_s}(x)=0$ for any $r,s$, and so $(q\otimes q)\Delta(x)=0$. Thus $\Delta(J)\subset J\otimes Pol(G)+Pol(G)\otimes J$, and $J$ is a Hopf $*$-ideal.
+
+Conversely, if $I\subset\ker\pi$ is a Hopf $*$-ideal, then $\pi^\bullet(I)=\pi(S(I))=0$, and since $\Delta^{(k)}(I)$ is contained in the sum of the spaces $Pol(G)\otimes\ldots\otimes I\otimes\ldots\otimes Pol(G)$, we obtain $\pi^w(I)=0$ for any $w$. Thus $I\subset J$, and so $J$ is the largest such ideal. The Hopf image is described by $Pol(H)=Pol(G)/J$, see \cite{bbi}, and this gives the assertion about inner faithfulness.
+
+Finally, assume that $U=(\pi(v_{ij}))_{ij}$ fixes $\xi$. Since $U$ is unitary, $U^*$ fixes $\xi$ too, and $U^*=(\pi^\bullet(v_{ij}))_{ij}$ because $S(v_{ij})=v_{ji}^*$. By using $\pi^w(v_{ij})=\sum_{k_1\ldots k_{p-1}}\pi^{w_1}(v_{ik_1})\otimes\ldots\otimes\pi^{w_p}(v_{k_{p-1}j})$ and summing over $j$ first, we obtain $\sum_j\pi^w(v_{ij})\xi_j=\xi_i$ for any word $w$ and any $i$, which means that the elements $\sum_jv_{ij}\xi_j-\xi_i$ belong to $J$.
+\end{proof}
+
+\section{Minimal actions and fixed points}
+\label{sec:minimal}
+
+An action of a compact quantum group $G$ on a von Neumann algebra $P$ is a unital normal injective $*$-morphism $\beta:P\to P\bar\otimes L^\infty(G)$ satisfying $(\beta\otimes id)\beta=(id\otimes\Delta)\beta$. The fixed point algebra is $P^G=\{x\in P\,|\,\beta(x)=x\otimes1\}$, and the map $E=(id\otimes h)\beta$ is a conditional expectation onto it.
+
+\begin{defn}
+An action of $G$ on a factor $P$ is called minimal if it is faithful, in the sense that the coefficients $(\omega\otimes id)\beta(x)$ generate $L^\infty(G)$, and if $(P^G)'\cap P=\mathbb C$.
+\end{defn}
+
+For compact groups, the minimal actions were studied by Wassermann \cite{was}, and their Galois theory was developed by Izumi, Longo and Popa \cite{ilp}, including for compact quantum groups. Every compact quantum group acts minimally on some ${\rm II}_1$ factor, by using the free product method of Ueda \cite{ued}, as explained in \cite{ba3}. The resulting factors are, however, of free probabilistic nature.
+
+Let $\alpha$ be a minimal action on $P$. On a finite dimensional Markov inclusion $B_0\subset B_1$ we use a trace preserving anticoaction $\eta$ as in \cite{ba3}. If $o:B\to B^{opp}$ is the canonical anti-isomorphism, then $(o\otimes id)\eta\,o^{-1}$ is a coaction on $B^{opp}$. The notation $(B\otimes P)^G$ denotes the fixed space for the linear map sending $b\otimes p$ to $\alpha(p)_{23}\eta(b)_{13}$. This fixed space is a von Neumann algebra.
+
+\begin{thm}\label{thm:fixedpoint}
+Assume that $Z(B_i)\cap B_i^G=\mathbb C$ for $i=0,1$. Let $(B_j)_{j\geq0}$ be the finite dimensional Jones tower, with its extended anticoactions, and put $M_j=(B_j\otimes P)^G$. Then $M_0\subset M_1$ is a subfactor of index $\dim B_1/\dim B_0\in\mathbb N$, with Jones tower $(M_j)$ and higher relative commutants
+\[
+M_i'\cap M_j=(B_i'\cap B_j^G)\otimes1\qquad(0\leq i\leq j).
+\]
+Its standard invariant is independent of $P$, and the subfactor is hyperfinite if and only if $P^G$ is hyperfinite.
+\end{thm}
+
+\begin{proof}
+The tower, the relative commutant formula and the index are computed in \cite{ba3}. The invariant traces on $B_i$ are their canonical traces by the fixed center hypothesis. Applying the same construction to $\mathbb C\subset B_i$ for $i=0,1$ gives finite index inclusions $1\otimes P^G\subset M_i$. Injectivity passes to expected subalgebras and across finite index extensions. This proves the equivalence.
+\end{proof}
+
+The basic example is that of the quantum permutation group $S_N^+$ acting on $\mathbb C\subset\mathbb C^N$, whose fixed points on the Jones tower form the Temperley-Lieb algebras at index $N$, for any $N\geq4$ \cite{ba2}. In the same way, the free orthogonal group $O_N^+$ acting on $\mathbb C\subset M_N$ by conjugation produces the Temperley-Lieb algebras at index $N^2$, for any $N\geq2$, because the fusion rules of $O_N^+$ are those of $SU_2$ \cite{ba1}.
+
+\begin{example}
+For a finite group $G$ acting outerly on $R$, the inclusion $\mathbb C\subset l^\infty(G)$ with the translation action produces the subfactor $R^G\subset R$, as in \cite{was}.
+\end{example}
+
+In view of Theorem \ref{thm:fixedpoint}, the interesting part of the analytic data is the fixed point algebra $P^G$. The question in \cite{ba3}, that we discuss in this paper, is whether every compact quantum group acts minimally on a ${\rm II}_1$ factor $P$ with hyperfinite fixed point algebra $P^G$. A positive answer for a given $G$ gives hyperfinite realizations for the compatible finite dimensional inclusions, as follows.
+
+\begin{thm}\label{thm:consequence}
+Assume that $G$ acts minimally on a ${\rm II}_1$ factor $P$ with $P^G$ hyperfinite. For every Markov inclusion and anticoaction satisfying Theorem \ref{thm:fixedpoint}, the inclusion $(B_0\otimes P)^G\subset(B_1\otimes P)^G$ is a subfactor of $R$, with the integer index and relative commutants of that theorem.
+\end{thm}
+
+\begin{proof}
+By Theorem \ref{thm:fixedpoint} the subfactor is hyperfinite, so both its factors are isomorphic to $R$, by the uniqueness result of Connes \cite{con}, and the other assertions come from Theorem \ref{thm:fixedpoint}.
+\end{proof}
+
+\section{Outer actions of discrete duals}
+\label{sec:outer}
+
+An action of the discrete quantum group $\widehat G$ on a von Neumann algebra $Q$ is a unital normal injective $*$-morphism $\alpha:Q\to Q\bar\otimes l^\infty(\widehat G)$ satisfying the coaction condition. The crossed product $Q\rtimes\widehat G$ is the von Neumann algebra generated by $\alpha(Q)$ and by a copy of $L^\infty(G)$, and it carries a dual action of $G$, whose fixed points are $\alpha(Q)\simeq Q$. We refer to \cite{vae} for the details.
+
+\begin{defn}
+An action of $\widehat G$ on a factor $Q$ is called strictly outer if $Q'\cap(Q\rtimes\widehat G)=\mathbb C$.
+\end{defn}
+
+For the classical discrete groups, this is the usual notion of outer action. The relation with the minimal actions comes from the dual action, as follows.
+
+\begin{prop}\label{prop:dual}
+Assume that $\widehat G$ acts strictly outerly on a ${\rm II}_1$ factor $Q$. Then $P=Q\rtimes\widehat G$ is a ${\rm II}_1$ factor, and the dual action of $G$ on $P$ is minimal, with $P^G=Q$.
+\end{prop}
+
+\begin{proof}
+The relative commutant condition gives factoriality. The trace is $\tau_Q\circ E$ for the dual expectation $E$ by Masuda and Tomatsu \cite{mto}, using their freeness criterion, or by the argument for cocycle actions below. The fixed algebra of the dual action is $Q$. Its faithfulness follows from its restriction to the canonical copy of $L^\infty(G)$, where it is the coproduct.
+\end{proof}
+
+This proves (3) implies (1). Vaes \cite{vae} shows that a locally compact quantum group acting strictly outerly on a finite factor has trivial scaling group. For a compact quantum group this forces the Haar state to be a trace, which is our standing assumption. In this setting a minimal action of $G$ on an injective factor requires coamenability of $G$. Thus for $G=S_N^+$ with $N\geq5$, the ambient $P$ cannot be hyperfinite although $P^G$ can be.
+
+On the positive side, Vaes proved that any locally compact group acts strictly outerly on $R$, by using infinite tensor products of a strictly outer action on some factor \cite{vae}. He also proved that the amenable discrete quantum groups act strictly outerly on $R$, and that the compact quantum groups with amenable dual act strictly outerly on $R$ \cite{vae}. In this latter situation, the minimal action of $G$ on $R$ is unique up to conjugacy, by the result of Masuda and Tomatsu \cite{mto}.
+
+Let us discuss now the precise relation between the 3 versions of our Question. A cocycle action of $\widehat G$ on a von Neumann algebra $Q$ is a pair $(\beta,w)$ consisting of a unital normal injective $*$-morphism $\beta:Q\to Q\bar\otimes l^\infty(\widehat G)$ and a unitary $w\in Q\bar\otimes l^\infty(\widehat G)\bar\otimes l^\infty(\widehat G)$, such that $(\beta\otimes id)\beta=Ad(w)\circ(id\otimes\widehat\Delta)\beta$, with $w$ satisfying the 2-cocycle relation. Such a pair can be perturbed by a unitary $v\in Q\bar\otimes l^\infty(\widehat G)$, by replacing $\beta$ with $Ad(v)\circ\beta$, and $w$ with the unitary
+\[
+\widetilde w=(v\otimes1)(\beta\otimes id)(v)\,w\,(id\otimes\widehat\Delta)(v^*)
+\]
+and genuine actions have $w=1$. The twisted crossed product $P=Q\rtimes_{\beta,w}\widehat G$ is generated by $Q$ and the coefficients of unitary implementing matrices $V_\pi$. Their multiplication incorporates $w$. For example, for a group the relation is $v_gv_h=w(g,h)v_{gh}$. The compact dual action has fixed algebra $Q$, and strict outerness again means $Q'\cap P=\mathbb C$.
+
+\begin{prop}\label{prop:cocycle}
+Let $Q$ be a ${\rm II}_1$ factor.
+\begin{enumerate}
+\item If $(\beta,w)$ is a strictly outer cocycle action of $\widehat G$ on $Q$, then $P=Q\rtimes_{\beta,w}\widehat G$ is a ${\rm II}_1$ factor, and the dual action of $G$ on $P$ is minimal, with $P^G=Q$.
+
+\item Conversely, any minimal action of $G$ on a ${\rm II}_1$ factor $P$ is the dual action on such a twisted crossed product, with $Q=P^G$.
+\end{enumerate}
+Thus Questions (1) and (2) are equivalent.
+\end{prop}
+
+\begin{proof}
+(1) Write $\gamma$ for the dual compact action, $E=(id\otimes h)\gamma$ and $\varphi=\tau_Q\circ E$. The state $\varphi$ is faithful and $\gamma$-invariant. Its modular group fixes $Q$ pointwise by bimodularity of $E$. Invariance and triviality of the scaling group give $\gamma\sigma_t^\varphi=(\sigma_t^\varphi\otimes id)\gamma$, by modular covariance \cite{va2}. For an irreducible $\pi$, put
+\[
+D_t=(\sigma_t^\varphi\otimes id)(V_\pi)V_\pi^*.
+\]
+Both unitary matrices have the same eigenmatrix transformation law and implement $\beta_\pi$ on $Q$. Hence $D_t\in\beta_\pi(Q)'\cap(Q\otimes B(H_\pi))$. Strict outerness gives the block freeness condition of Lemma \ref{lem:free}, whose proof uses only Haar orthogonality. Masuda and Tomatsu \cite{mto} now give $D_t\in\mathbb C1$. These scalars form a continuous character $e^{ist}$ of $\mathbb R$. Applying the KMS identity for $\varphi\otimes tr$ to $V_\pi$ and $V_\pi^*$ gives $1=e^s$, hence $s=0$. The coefficients of all $V_\pi$ and $Q$ generate $P$, so $\varphi$ is a trace. The relative commutant condition gives factoriality. Each irreducible occurs in the eigenmatrix $V_\pi$, proving faithfulness of $\gamma$, and its fixed algebra is $Q$.
+
+(2) Write $\alpha$ for the minimal action and $Q=P^\alpha$. Its relative commutant in $P$ is scalar, so $Q$ is a factor. A unital matrix subfactor with scalar commutant would make $P$ itself a matrix algebra. Thus $Q$ is of type ${\rm II}_1$. Minimality implies factoriality of $P\rtimes_\alpha G$ by Sekine and Yamanouchi \cite{sek,ya1}. Masuda and Tomatsu's eigenmatrix argument \cite{mto}, using their result on the finite matrix amplifications of $P$, supplies unitaries $v_\pi\in P\otimes B(H_\pi)$ with
+\[
+(\alpha\otimes id)(v_\pi)=(v_\pi)_{13}(u^\pi)_{32}.
+\]
+Here the coefficient algebra of $u^\pi$ occupies leg $2$. Choose $v_1=1$ and put $v=(v_\pi)_\pi$. Then $\beta(x)=v(x\otimes1)v^*$ and $w=v_{12}v_{13}(id\otimes\widehat\Delta)(v^*)$ have their first legs in $Q$ by the eigenmatrix identity. Multiplying the unitaries gives the cocycle identities. For each spectral row $Y$ transforming as $u^\pi$, the entries of $Yv_\pi^*$ belong to $Q$. Thus the coefficients of the $v_\pi$ span the spectral algebra as a left $Q$-module. Their twisted multiplication is precisely the one determined by $w$. The identification of the spectral algebras preserves the Haar expectations onto $Q$, hence their GNS completions for $\tau_Q\circ E$. This gives $P=Q\rtimes_{\beta,w}\widehat G$, and $Q'\cap P=\mathbb C$ gives strict outerness.
+\end{proof}
+
+Regarding the hypotheses, the corresponding result in \cite{mto} is stated for $\widehat G$ amenable and $P=R$, and concludes that $\alpha$ is a dual action. However, the steps reproduced above only use the finiteness of $P$, the factoriality of the crossed product, and the minimality of $\alpha$. The amenability of $\widehat G$ and the hyperfiniteness of $Q$ enter only in the last step of \cite{mto}, where the 2-cocycle $w$ is removed by using their 2-cohomology vanishing theorem, whose proof relies on F\o lner sets for $\widehat G$, and on a Rohlin type theorem.
+
+Vanishing of the cocycle for one strictly outer cocycle action on $R$ suffices for Question (3). When the fixed point algebra is properly infinite there is no such issue, because by a result of Yamanouchi \cite{yam}, any minimal action of a compact quantum group with properly infinite fixed point algebra is dominant, and in particular is a dual action. In the ${\rm II}_1$ case, the 2-cocycle can be removed when $\widehat G$ is amenable and $Q=R$, by Masuda and Tomatsu \cite{mto}, and this is how they prove the uniqueness of the minimal actions in this case. For discrete groups, Popa proved that any free cocycle action of an amenable group on any ${\rm II}_1$ factor can be perturbed into a genuine action, that this vanishing cohomology property is stable under free products with amalgamation over finite groups, and that many non-amenable groups, such as those having an infinite subgroup with the relative property (T), do not have it, by using special cocycle actions on $R$, or on $L(F_\infty)$ \cite{pop}. Note however that this does not separate the versions (2) and (3) of our Question for groups, which all have positive answers, the issue being the existence of some strictly outer action, and not the vanishing of all 2-cocycles. This gives the following existence statements.
+
+\begin{thm}\label{thm:known}
+For a discrete group $\Gamma$, its compact dual $G=\widehat\Gamma$ has positive answers to all $3$ questions. For a compact quantum group $G$ with amenable discrete dual, all $3$ answers are positive with $P^G\simeq P\simeq R$.
+\end{thm}
+
+\begin{proof}
+This follows from the above discussion, with the remark that for a discrete group $\Gamma$ acting strictly outerly on $R$, Proposition \ref{prop:dual} applies to the dual compact quantum group of $\Gamma$, whose algebra is $C^*(\Gamma)$.
+\end{proof}
+
+\section{Models in the hyperfinite factor}
+\label{sec:models}
+
+A unitary corepresentation of $\widehat G$ in a von Neumann algebra $M$ is a unitary $U\in l^\infty(\widehat G)\bar\otimes M$ satisfying $(\widehat\Delta\otimes id)U=U_{13}U_{23}$. As is well-known, such corepresentations correspond to the representations $\pi:C(G)\to M$ of the full algebra, via the formula $U=(id\otimes\pi)W$. Following Vaes \cite{vae}, we use the following notion.
+
+\begin{defn}
+A unitary corepresentation $U\in l^\infty(\widehat G)\bar\otimes M$ is called faithful if the slices $(id\otimes\mu)U$, with $\mu\in M_*$, generate $l^\infty(\widehat G)$ as a von Neumann algebra.
+\end{defn}
+
+For a classical discrete group $\Gamma$, a corepresentation in $M$ is a unitary representation $\Gamma\to U(M)$, and faithfulness means injectivity. The main result in \cite{vae} regarding the quantum case, obtained with an infinite tensor product action, is as follows.
+
+\begin{thm}[\cite{vae}]\label{thm:vaes}
+If a discrete quantum group has a faithful corepresentation in $R$, then it acts strictly outerly on $R$.
+\end{thm}
+
+The following characterization is the compact case of Joziak, Kasprzak and Soltan \cite{jks}. We give the argument in the word notation of Section 1.
+
+\begin{prop}\label{prop:faithful}
+Let $\pi:C(G)\to M$ be a representation, with $M$ a von Neumann algebra. Then the corepresentation $U=(id\otimes\pi)W$ is faithful if and only if $\pi$ is inner faithful.
+\end{prop}
+
+\begin{proof}
+We have $(id\otimes\mu)U=\widehat{\mu\pi}$ for any $\mu\in M_*$. By using $(id\otimes\Delta)W=W_{12}W_{13}$, a product of slices is a slice of a representation $\pi^w$, namely
+\[
+\widehat{\mu_1\pi}\cdots\widehat{\mu_k\pi}=\widehat{(\mu_1\otimes\ldots\otimes\mu_k)\pi^{\circ\ldots\circ}}.
+\]
+Also, $W^*=(id\otimes S)W$ shows that the adjoint of $\widehat{\mu\pi}$ is a slice of $\pi^\bullet$. Thus, the $*$-algebra generated by the slices is the span of the elements $\widehat\varphi$, with $\varphi$ ranging over the set $F$ of linear forms on $Pol(G)$ of type $(\mu_1\otimes\ldots\otimes\mu_k)\pi^w$, with $\mu_i$ normal.
+
+For a finite set $A\subset{\rm Irr}(G)$, write $C_A$ for the span of its coefficient spaces. The restriction of $F$ to $C_A$ separates points precisely when its span is $C_A^*$, that is, when the slice algebra projects onto the full sum of the blocks in $A$. Surjectivity on each block forces the diagonal blocks of its commutant on $\bigoplus_\alpha H_\alpha$ to be scalar. Surjectivity on each pair of distinct blocks forces the off-diagonal blocks of the commutant to vanish. Taking commutants gives the whole von Neumann product. Conversely, weak density implies surjectivity on every finite sum of blocks. Finally $\pi^w(x)$ is an algebraic tensor, and normal product functionals separate its points. Thus $F$ separates $Pol(G)$ precisely when the Hopf ideal of Theorem \ref{thm:hopfimage} is zero.
+\end{proof}
+
+Applying Vaes's criterion now gives the following realization in terms of models.
+
+\begin{thm}\label{thm:a}
+Assume that $C(G)$ has an inner faithful representation in $R$. Then $\widehat G$ acts strictly outerly on $R$, and $G$ acts minimally on the ${\rm II}_1$ factor $P=R\rtimes\widehat G$, with $P^G=R$. In particular, each finite dimensional inclusion satisfying Theorem \ref{thm:fixedpoint} has a hyperfinite realization with this $P$.
+\end{thm}
+
+\begin{proof}
+By Proposition \ref{prop:faithful} the associated corepresentation is faithful, so Theorem \ref{thm:vaes} gives a strictly outer action of $\widehat G$ on $R$. Proposition \ref{prop:dual} then gives the minimal action of $G$ on $P$, with $P^G=R$, and Theorem \ref{thm:consequence} gives the last assertion.
+\end{proof}
+
+\section{Twisting by dual cocycles}
+\label{sec:twist}
+
+In this section we show that the existence of strictly outer cocycle actions on $R$ is invariant under twisting by dual cocycles, and we give the explicit correspondence on the given finite factor. A unitary 2-cocycle on $\widehat G$ is a unitary $\Omega\in l^\infty(\widehat G)\bar\otimes l^\infty(\widehat G)$ satisfying
+\[
+(\Omega\otimes1)(\widehat\Delta\otimes id)(\Omega)=(1\otimes\Omega)(id\otimes\widehat\Delta)(\Omega)
+\]
+and $(\widehat\varepsilon\otimes id)(\Omega)=(id\otimes\widehat\varepsilon)(\Omega)=1$. The map $\widehat\Delta_\Omega=\Omega\widehat\Delta(\cdot)\Omega^*$ is then a new comultiplication on $l^\infty(\widehat G)$, and we obtain a discrete quantum group $\widehat G_\Omega$, whose compact dual $G^\Omega$ is monoidally equivalent to $G$, see \cite{nt}. Since $G$ and $G^\Omega$ have the same irreducible representations, of the same dimensions $d_\alpha$, given by the blocks of $l^\infty(\widehat G)$, and the same quantum dimensions, because the representation categories are equivalent, these quantum dimensions are the numbers $d_\alpha$, so the Haar state of $G^\Omega$ is a trace too. Basic examples are the twists of the classical compact groups, such as $S_4^+$, which is a twist of $SO_3$, and the twisted versions of $PU_n$.
+
+We will need the explicit form of the 2-cocycle relation, from Section 3. For a cocycle action $(\beta,w)$ of $\widehat G$ on a von Neumann algebra $Q$, with $w\in Q\bar\otimes l^\infty(\widehat G)\bar\otimes l^\infty(\widehat G)$, this relation is
+\[
+(w\otimes1)(id\otimes\widehat\Delta\otimes id)(w)=(\beta\otimes id\otimes id)(w)(id\otimes id\otimes\widehat\Delta)(w)
+\]
+and for $w=1$ we obtain the actions. Observe that this condition, for $w=1\otimes\Omega$, is precisely the 2-cocycle condition for $\Omega$.
+
+\begin{prop}\label{prop:twist}
+Let $\Omega$ be a unitary 2-cocycle on $\widehat G$. Then $(\beta,w)$ is a cocycle action of $\widehat G$ on $Q$ if and only if $(\beta,w(1\otimes\Omega^*))$ is a cocycle action of $\widehat G_\Omega$ on $Q$. In particular, the actions of $\widehat G_\Omega$ on $Q$ are exactly the cocycle actions of $\widehat G$ on $Q$ with 2-cocycle $1\otimes\Omega$.
+\end{prop}
+
+\begin{proof}
+We have $(id\otimes\widehat\Delta_\Omega)\beta=Ad(1\otimes\Omega)\circ(id\otimes\widehat\Delta)\beta$, so the condition $(\beta\otimes id)\beta=Ad(w)\circ(id\otimes\widehat\Delta)\beta$ is equivalent to $(\beta\otimes id)\beta=Ad(w(1\otimes\Omega^*))\circ(id\otimes\widehat\Delta_\Omega)\beta$. Regarding the 2-cocycle relations, with legs $1,2,3,4$, the first one corresponding to $Q$, and with $w'=w(1\otimes\Omega^*)$, we have
+\[
+(w'\otimes1)(id\otimes\widehat\Delta_\Omega\otimes id)(w')=w_{123}(id\otimes\widehat\Delta\otimes id)(w)\cdot(1\otimes(\widehat\Delta\otimes id)(\Omega^*))\Omega^*_{23}
+\]
+and in the same way we have the following formula:
+\[
+(\beta\otimes id\otimes id)(w')(id\otimes id\otimes\widehat\Delta_\Omega)(w')=(\beta\otimes id\otimes id)(w)(id\otimes id\otimes\widehat\Delta)(w)\cdot(1\otimes(id\otimes\widehat\Delta)(\Omega^*))\Omega^*_{34}
+\]
+The last factors in these formulae are equal, by taking adjoints in the 2-cocycle relation for $\Omega$. Thus the 2-cocycle relation holds for $w$ with respect to $\widehat\Delta$ if and only if it holds for $w'$ with respect to $\widehat\Delta_\Omega$, as claimed.
+\end{proof}
+
+For an irreducible representation $\alpha$ of $G$, let $p_\alpha$ be the corresponding minimal central projection of $l^\infty(\widehat G)$, and let $\beta_\alpha=(id\otimes p_\alpha)\beta:Q\to Q\otimes B(H_\alpha)$. Note that the blocks of $l^\infty(\widehat G)$ are the same for $\widehat G$ and $\widehat G_\Omega$.
+
+\begin{defn}\label{def:free}
+A cocycle action $(\beta,w)$ of $\widehat G$ on $Q$ is called free if for any $\alpha\neq1$ there is no nonzero $b\in Q\otimes B(H_\alpha)$ such that $\beta_\alpha(x)b=b(x\otimes1)$, for any $x\in Q$.
+\end{defn}
+
+Observe that freeness only depends on the map $\beta$, and not on the cocycle $w$, nor on the comultiplication of $l^\infty(\widehat G)$. For actions, it is known that freeness is equivalent to strict outerness, when $Q$ is a ${\rm II}_1$ factor \cite{mto}. We will need the following extension of this fact.
+
+\begin{lemma}\label{lem:free}
+A cocycle action $(\beta,w)$ of $\widehat G$ on a ${\rm II}_1$ factor $Q$ is strictly outer if and only if it is free.
+\end{lemma}
+
+\begin{proof}
+Let $P=Q\rtimes_{\beta,w}\widehat G$, with $Q$ identified with its image, and with dual action $\gamma$ of $G$, whose fixed points are $Q$. By construction \cite{mto,vva}, $P$ is generated by $Q$ and by the coefficients of a unitary $V\in P\bar\otimes l^\infty(\widehat G)$, with blocks $V_\alpha\in P\otimes B(H_\alpha)$ satisfying $V_\alpha(x\otimes1)V_\alpha^*=\beta_\alpha(x)$ for $x\in Q$, and $\gamma(V_\alpha)=(V_\alpha)_{13}(1\otimes u^\alpha)$. Thus the spectral subspace $P_\alpha$ of $\gamma$ consists of the elements $z=\sum_{ij}a_{ij}(V_\alpha)_{ij}$ with $a_{ij}\in Q$. Moreover, with $E=(id\otimes h)\gamma$ the conditional expectation onto $Q$, the orthogonality relations $h(u^\alpha_{aj}(u^\alpha_{bl})^*)=\delta_{ab}\delta_{jl}/d_\alpha$, which hold because the Haar state is a trace, give $E((V_\alpha)_{ij}(V_\alpha)_{kl}^*)=\delta_{ik}\delta_{jl}/d_\alpha$, so the coefficients are uniquely determined, by $a_{kl}=d_\alpha E(z(V_\alpha)_{kl}^*)$.
+
+Now the relation $V_\alpha(x\otimes1)=\beta_\alpha(x)V_\alpha$ reads $(V_\alpha)_{ij}x=\sum_k\beta_\alpha(x)_{ik}(V_\alpha)_{kj}$, so for $z$ as above we obtain
+\[
+zx=\sum_{kj}\Big(\sum_ia_{ij}\beta_\alpha(x)_{ik}\Big)(V_\alpha)_{kj}\quad,\quad xz=\sum_{kj}xa_{kj}(V_\alpha)_{kj}
+\]
+and so $z$ commutes with $Q$ precisely when the matrix $c=(a_{ji})_{ij}\in Q\otimes B(H_\alpha)$ satisfies $c\beta_\alpha(x)=(x\otimes1)c$, for any $x\in Q$. By taking adjoints, this means that $b=c^*$ satisfies $\beta_\alpha(x)b=b(x\otimes1)$. Finally, since $\gamma$ is $Q$-bimodular, $Q'\cap P$ is invariant under the spectral projections of $\gamma$, and since $P_1=Q$, with $Q'\cap Q=\mathbb C$, we conclude that $Q'\cap P=\mathbb C$ precisely when the cocycle action is free.
+\end{proof}
+
+We can now state and prove the main result of this section, which shows that the versions (1) and (2) of our Question are invariant under twisting.
+
+\begin{thm}\label{thm:twist}
+Let $\Omega$ be a unitary 2-cocycle on $\widehat G$. The correspondence $(\beta,w)\to(\beta,w(1\otimes\Omega^*))$ is a bijection between the strictly outer cocycle actions of $\widehat G$ and of $\widehat G_\Omega$ on a ${\rm II}_1$ factor $Q$. In particular, Questions (1) and (2) have the same answer for $G$ and for $G^\Omega$.
+\end{thm}
+
+\begin{proof}
+The correspondence is bijective on cocycle actions by Proposition \ref{prop:twist}, and preserves freeness, which only depends on $\beta$. Thus it preserves strict outerness, by Lemma \ref{lem:free}, applied to $\widehat G$ and to $\widehat G_\Omega$, the Haar state of $G^\Omega$ being a trace. The last assertion follows by taking $Q=R$, and by using Proposition \ref{prop:cocycle}.
+\end{proof}
+
+The proof of Vaes \cite{vae} constructs the scalar-leg cocycle action and proves its strict outerness before stabilization. In the reverse direction this gives the following consequence of the model criterion.
+
+\begin{thm}\label{thm:d}
+Assume that $C(G^\Omega)$ has an inner faithful representation in $R$, for some unitary 2-cocycle $\Omega$ on $\widehat G$. Then $\widehat G$ has a strictly outer cocycle action on $R$, with 2-cocycle $1\otimes\Omega$, and so $G$ acts minimally on a ${\rm II}_1$ factor $P$ with $P^G=R$. In particular, each finite dimensional inclusion satisfying Theorem \ref{thm:fixedpoint} has a hyperfinite realization with this $P$.
+\end{thm}
+
+\begin{proof}
+By Theorem \ref{thm:a} applied to $G^\Omega$, whose Haar state is a trace, $\widehat G_\Omega$ has a strictly outer action $\beta$ on $R$. By Theorem \ref{thm:twist}, $(\beta,1\otimes\Omega)$ is a strictly outer cocycle action of $\widehat G$ on $R$. Proposition \ref{prop:cocycle} gives the minimal action of $G$ on $P=R\rtimes_{\beta,1\otimes\Omega}\widehat G$, with $P^G=R$, and Theorem \ref{thm:consequence} gives the last assertion.
+\end{proof}
+
+When $\Omega=(v\otimes v)\widehat\Delta(v^*)$, perturbing by $1\otimes v^*$ removes $1\otimes\Omega$. For a general $\Omega$ the conclusion concerns a cocycle action on the original finite factor. On the compact side, De Rijdt and Vander Vennet \cite{drv} transport minimality and identify the fixed point algebra under monoidal equivalence. When both Haar states are traces, the invariant state of the linking algebra is tracial by \cite{drv}, so the transported action in the present setting is again on a finite factor.
+
+For $G=\widehat\Gamma$ with $\Gamma$ a discrete group, the algebra twisted in this section is the commutative algebra $l^\infty(\Gamma)$, whose coproduct is unchanged by conjugation. Section 7 instead twists the coproduct on $L(\Gamma)$. The classical compact twists such as $S_4^+$ have amenable duals and hence already admit strictly outer actions by Vaes \cite{vae}. Brannan, Elzinga, Harris and Yamashita \cite{behy} give transfer results for quantum automorphism groups using their linking algebras. These results suggest asking how much of the model criterion survives arbitrary dual twists.
+
+\begin{question}\label{q:twist}
+Is the existence of an inner faithful representation $\pi:C(G)\to R$ invariant under twisting by unitary 2-cocycles on $\widehat G$? Is the hyperlinearity of $\widehat G$ invariant under twisting?
+\end{question}
+
+An affirmative answer to the first question would allow one to apply the model criterion directly to $G$. A failure of invariance would distinguish the 2 model hypotheses. The cocycle action furnished by Theorem \ref{thm:d} would still leave open the existence of a genuine action by another construction.
+
+\section{Product actions and commuting squares}
+\label{sec:product}
+
+In this section we come back to the result of Vaes used in Theorem \ref{thm:a}, and to the earlier construction from \cite{ba4}, which deals with the finite dimensional models, and which, for most subfactor questions, remains the relevant one. Both use product type actions, as follows. Let $(N,\tau)$ be a finite factor, with faithful normal trace, and $\pi:C(G)\to N$ a representation. With $V=\sum_\alpha\sum_{ij}\pi(u^\alpha_{ij})\otimes e^\alpha_{ij}\in N\bar\otimes l^\infty(\widehat G)$ we have $(id\otimes\widehat\Delta)V=V_{12}V_{13}$, and for $n\geq1$ we consider the unitary
+\[
+X_n=V_{1,n+1}V_{2,n+1}\ldots V_{n,n+1}\in N^{\otimes n}\bar\otimes l^\infty(\widehat G)
+\]
+which satisfies $(id\otimes\widehat\Delta)X_n=(X_n)_{1a}(X_n)_{1b}$, the factors $V_{i,b}$ and $V_{j,a}$ with $i\neq j$ commuting. Thus $\beta_n(x)=X_n(x\otimes1)X_n^*$ is an action of $\widehat G$ on $N^{\otimes n}$, and since $V_{n+1,n+2}$ commutes with $N^{\otimes n}\otimes1\otimes1$, these actions are compatible with the inclusions $x\to x\otimes1$.
+
+\begin{thm}\label{thm:product}
+Assume that $\pi:C(G)\to N$ is inner faithful, and let $N_1=M_2(N)$, with the trace $tr\otimes\tau$, and $\pi_1=diag(\pi,\varepsilon)$. Then the inductive limit of the actions $\beta_n$ associated to $\pi_1$ extends to a strictly outer action of $\widehat G$ on the ${\rm II}_1$ factor $N_\infty=\bar\otimes_{n\geq1}(N_1,tr\otimes\tau)$, which is hyperfinite when $N$ is.
+\end{thm}
+
+\begin{proof}
+First, the trace is invariant. Indeed, for $x\in N$ and $V_\alpha=\sum_{ij}\pi(u_{ij})\otimes e_{ij}$, by using the trace property and the unitarity of $\bar u^\alpha$, which holds because the Haar state is a trace, we have
+\[
+(\tau\otimes id)(V_\alpha(x\otimes1)V_\alpha^*)=\sum_{ik}\tau\Big(x\sum_j\pi(u_{kj}^*u_{ij})\Big)e_{ik}=\tau(x)1
+\]
+and the same holds for $\pi_1$, and then for the actions $\beta_n$, which therefore extend to an action $\beta$ of $\widehat G$ on $N_\infty$. By Lemma \ref{lem:free}, we must prove that, for $\alpha\neq1$, any $b\in N_\infty\otimes B(H_\alpha)$ satisfying $\beta_\alpha(x)b=b(x\otimes1)$ vanishes. Let $N^{(n)}\subset N_\infty$ be the tail algebra, formed by the legs $>n$, which is the relative commutant of $N_1^{\otimes n}$, and let $T=(tr\otimes\tau\otimes id)(V_\alpha)\in B(H_\alpha)$, for the representation $\pi_1$. For $x\in N_1^{\otimes n}$ we have $\beta_\alpha(x)=X_{n,\alpha}(x\otimes1)X_{n,\alpha}^*$, so $c_n=X_{n,\alpha}^*b$ commutes with $N_1^{\otimes n}\otimes1$, and so $c_n\in N^{(n)}\otimes B(H_\alpha)$. For $m>n$ we have $c_m=V_{m,\alpha}^*\ldots V_{n+1,\alpha}^*c_n$, and since $c_m$ does not depend on the legs $n+1,\ldots,m$, we obtain $c_m=E_{(n,m]}(V_{m,\alpha}^*\ldots V_{n+1,\alpha}^*c_n)$, where $E_{(n,m]}$ is the trace on these legs. Now approximate $c_n$ in $L^2$, within $\varepsilon$, by some $c$ supported by the legs $(n,p]$, with $\|c\|\leq\|c_n\|$. For $m>p$ the expectation factorizes over the disjoint sets of legs, and we obtain
+\[
+\|b\|_2=\|c_m\|_2\leq\|E_{(p,m]}(V_{m,\alpha}^*\ldots V_{p+1,\alpha}^*)E_{(n,p]}(V_{p,\alpha}^*\ldots V_{n+1,\alpha}^*c)\|_2+\varepsilon\leq\|(T^*)^{m-p}\|\cdot C+\varepsilon
+\]
+with $C$ independent of $m$. It remains to prove that the spectral radius of $T$ is $<1$. We have $T=(T_\pi+1)/2$, with $T_\pi=(\tau\otimes id)(V_\alpha)$ a contraction, so if $T\xi=\lambda\xi$ with $|\lambda|=1$ and $\|\xi\|=1$, then $\langle T_\pi\xi,\xi\rangle=1$, so $T_\pi\xi=\xi$. With $\eta=V_\alpha(1\otimes\xi)-1\otimes\xi$, this gives $(\tau\otimes id)(\eta^*\eta)=0$, so $\pi(u^\alpha)\xi=\xi$, and by inner faithfulness and Theorem \ref{thm:hopfimage}, $\xi$ is a fixed vector of $u^\alpha$, which is impossible for $\alpha\neq1$. Thus $\|b\|_2\leq\varepsilon$ for any $\varepsilon>0$, and $b=0$. Finally, $N_\infty$ is a ${\rm II}_1$ factor, as an infinite tensor product of finite factors, and it is hyperfinite when $N$ is.
+\end{proof}
+
+For $N=R$ this is the result of Vaes in Theorem \ref{thm:vaes}, in the form needed in Theorem \ref{thm:a}, the argument in \cite{vae} being an infinite tensor product argument as well, in the general framework of the locally compact quantum groups. For $N=M_k(\mathbb C)$, this is the result from \cite{ba4}, where the product type action associated to an inner faithful finite dimensional representation containing the counit was shown to be strictly outer, extending the construction of Yamanouchi \cite{yao} for the finite quantum groups. The point with the finite dimensional case is that everything becomes finite dimensional at each step, with $N_\infty=\overline{\bigcup_nM_{2k}(\mathbb C)^{\otimes n}}$, and this leads to commuting squares. Recall that a commuting square of finite dimensional von Neumann algebras $\mathbb C\subset A,B\subset X$, with $\mathbb C$ in the lower left corner, produces by iterating basic constructions a hyperfinite subfactor, its vertical subfactor. Examples include the vertex models, the spin models, coming from the complex Hadamard matrices, and the commuting squares associated to the finite quantum groups. The main result in \cite{ba4} is as follows.
+
+\begin{thm}[\cite{ba4}]\label{thm:squares}
+The vertical subfactor associated to a commuting square $\mathbb C\subset A,B\subset X$ of finite dimensional von Neumann algebras is of the form
+\[
+R\subset(B\otimes(R\rtimes\widehat G))^G
+\]
+where $G$ is the compact quantum group associated to the vertex model obtained by performing 2 basic constructions, the action of $\widehat G$ on $R$ is the product type action associated to an inner faithful finite dimensional representation of $C(G)$, and $G$ acts on $B$ via the fundamental corepresentation. In particular, its standard invariant is the Popa system of the corresponding action of $G$ on $B$, with relative commutant grid as in Theorem \ref{thm:fixedpoint}.
+\end{thm}
+
+\begin{proof}
+This is proved in \cite{ba4}, by identifying, after 2 basic constructions, the commuting square with a vertex model given by a biunitary $u\in\mathcal L(B)\otimes\mathcal L(A)$, taking a minimal model $u=(id\otimes\pi)v$, with $v$ a corepresentation of the Hopf algebra of coefficients and $\pi$ a finite dimensional representation, and identifying the square with a square of fixed point algebras, $\mathbb C\subset A,B\subset(B\otimes(A\rtimes\widehat G))^G$. The tower of basic constructions is then obtained by replacing $A$ by its tensor powers, which gives at the limit $R\rtimes\widehat G$, with the product type action from Theorem \ref{thm:product}, and the standard invariant follows from the fixed point formulae in \cite{ba3}.
+\end{proof}
+
+Thus a finite dimensional model carries additional information. The construction of \cite{ba4} gives finite dimensional initial data for a commuting square, and the resulting standard invariant is computed by Theorem \ref{thm:fixedpoint}. A model in $R$ or an abstract strictly outer action on $R$ gives the hyperfinite realization without specifying such finite initial data. For rational commuting squares realizing Temperley-Lieb invariants, see \cite{cl}.
+
+\section{Twisted Bernoulli shifts}
+\label{sec:bernoulli}
+
+For a countable discrete group $\Gamma$, let $\sigma$ be an outer action on $R$. One can always take the Bernoulli shift on
+\[
+ R=\bar\bigotimes_{(g,n)\in\Gamma\times\mathbb N}(M_2(\mathbb C),tr).
+\]
+Here $\Gamma$ translates the first coordinate. A nonidentity element moves a coordinate in each of infinitely many copies of $\Gamma$. A unitary implementing it could be approximated in $\|\cdot\|_2$ by finite tensor unitaries, which commute with all the distant coordinates, whereas the shift moves a trace-zero unitary on any such coordinate a fixed positive distance. This also covers finite $\Gamma$. Ueda \cite{ue2} discusses Bernoulli constructions for discrete quantum groups. On the compact side, Izumi \cite{izu} relates relative commutants for product type actions to noncommutative Poisson boundaries. Here we start with the dual of an ordinary Bernoulli shift and deform its coproduct.
+
+Write $L(\Gamma)$ for the group von Neumann algebra, $\tau$ for its canonical trace and $\Delta(g)=g\otimes g$. For a subgroup $H\subset\Gamma$ we consider a unitary $J\in L(H)\bar\otimes L(H)$ satisfying
+\[
+(J\otimes1)(\Delta\otimes id)(J)=(1\otimes J)(id\otimes\Delta)(J).
+\]
+We write $\Delta_J=J\Delta(\cdot)J^*$. For finite $H$ we normalize the cocycle at the counit, which amounts to a scalar choice. For abelian $H$, Fourier transform identifies $J$ with a measurable circle-valued cocycle on $\widehat H$, with identities understood almost everywhere. The abelian-subgroup deformation goes back to Enock and Vainerman \cite{ev}. De Commer \cite{decom} constructs the locally compact quantum group for a general von Neumann algebraic unitary cocycle.
+
+\begin{prop}\label{prop:gj}
+If $H$ is finite or abelian, $(L(\Gamma),\Delta_J)$ is a compact quantum group $G_J$ in its Haar representation, and its Haar state is $\tau$. For finite $H$, its polynomial algebra is $\mathbb C[\Gamma]$ with coproduct $\Delta_J$, and its full algebra is $C^*(\Gamma)$.
+\end{prop}
+
+\begin{proof}
+Let $E_H:L(\Gamma)\to L(H)$ be the trace preserving expectation. For $g\notin H$, bimodularity gives
+\[
+(E_H\otimes id)\Delta_J(g)
+ =J(E_H(g)\otimes g)J^*=0,
+ \qquad (id\otimes E_H)\Delta_J(g)=0.
+\]
+Since $\tau E_H=\tau$, both Haar identities hold on such $g$. If $H$ is abelian and $g\in H$, then $g\otimes g$ commutes with $J$, so $\Delta_J(g)=g\otimes g$. If $H$ is finite, the algebraic unitary twist of $\mathbb C[H]$ is a finite quantum group. Its Haar trace is the normalized character of left multiplication, with block weights $(\dim V)^2/|H|$ for the simple algebra modules $V$. Left multiplication has not changed, so the Haar trace is exactly $\tau|_{L(H)}$. This gives both Haar identities on $H$ in either case.
+
+The group algebra is weakly dense. By normality $\tau$ is a faithful bi-invariant state on the twisted locally compact quantum group, proving compactness and the traciality of the Haar state. For finite $H$ the algebraic twist on $\mathbb C[\Gamma]$ has its usual twisted antipode, with the original involution and counit. The double cosets $HgH$ are finite, and the span of each is a finite dimensional subcoalgebra for $\Delta_J$. The faithful positive integral unitarizes finite dimensional comodules by averaging. Thus the group basis lies in the span of coefficients of unitary corepresentations. The resulting Hopf $*$-algebra has universal completion $C^*(\Gamma)$, since its multiplication and involution are the original ones. Its reduced completion is the one defined by $\tau$, as claimed.
+\end{proof}
+
+Let $P=R\rtimes_\sigma\Gamma$, and denote its canonical group embedding by $\lambda:L(\Gamma)\to P$. The dual coaction satisfies $\delta(x)=x\otimes1$ for $x\in R$ and $\delta(\lambda(g))=\lambda(g)\otimes g$. Set $X=(\lambda\otimes id)(J)$.
+
+\begin{thm}\label{thm:bernoulli}
+Suppose $H\subset\Gamma$ is finite or abelian. Then $\delta_J=Ad(X)\delta$ is a minimal action of $G_J$ on $P$, and its fixed algebra $Q_J$ is isomorphic to $R$. The discrete dual $\Gamma_J$ acts strictly outerly on $Q_J$ by a genuine action whose crossed product is $P$.
+\end{thm}
+
+\begin{proof}
+Equivariance of $\lambda$ for the untwisted coproduct and the cocycle identity give
+\[
+ (X\otimes1)(\delta\otimes id)(X)
+       =(1\otimes J)(id\otimes\Delta)(X).
+\]
+Applying the 2 sides by conjugation proves the coaction identity for $\delta_J$. Moreover $\delta_J\lambda=(\lambda\otimes id)\Delta_J$. To see minimality, represent $M=L(\Gamma)$ on $l^2(\Gamma)$ in its tracial standard form. The original dual coaction is minimal because $\sigma$ is outer. For compact actions minimality is equivalent to strict outerness. In right-action notation Vaes's criterion \cite{vae} thus gives
+\[
+  \delta(P)'\cap\big(P\bar\otimes B(l^2(\Gamma))\big)=1\otimes M'.
+\]
+Conjugating by $X\in P\bar\otimes M$ takes the left side to the same expression for $\delta_J$ and fixes the right side pointwise. By Proposition \ref{prop:gj} the twisted quantum group uses the same standard representation of $M$. Applying the criterion again proves minimality of $\delta_J$.
+
+For $y\in Q_J$ we have $\delta(y)=X^*(y\otimes1)X\in P\bar\otimes L(H)$. Taking the group Fourier coefficients in the last leg shows that $y\in R\rtimes H$. This crossed product is injective, since $R$ is injective and $H$ is amenable. The finite trace gives a conditional expectation from $R\rtimes H$ onto $Q_J$, so $Q_J$ is injective. Minimality gives $Q_J'\cap P=\mathbb C$. In particular $Q_J$ is a factor, and if it were a matrix algebra then its matrix units would give $P=Q_J\otimes(Q_J'\cap P)$, impossible since $P$ is diffuse. Thus $Q_J\simeq R$ by Connes \cite{con}.
+
+It remains to identify the action on $Q_J$. For each unitary irreducible corepresentation $u^\pi$ of $G_J$, let $U_\pi$ be the matrix obtained by applying $\lambda$ to its entries. Equivariance of $\lambda$ gives
+\[
+ \delta_J((U_\pi)_{ij})=\sum_k (U_\pi)_{ik}\otimes u^\pi_{kj}.
+\]
+Thus $U_\pi$ is an admissible eigenmatrix for the reconstruction in Proposition \ref{prop:cocycle}. Since $\lambda$ is a representation, the matrices $U_\pi$ respect tensor products and their decompositions. Equivalently, for the assembled unitary $U$ one has $(id\otimes\widehat\Delta_J)(U)=U_{12}U_{13}$, where $\widehat\Delta_J$ is the coproduct of $\Gamma_J$. Hence the multiplication defect in that reconstruction is $1$. Explicitly the blocks on $Q_J$ are $x\to U_\pi(x\otimes1)U_\pi^*$. If $Y$ is a spectral row of type $\pi$, then $YU_\pi^*$ has entries in $Q_J$. These rows span a weakly dense algebra by Peter-Weyl theory. The identification with the algebraic crossed product preserves the conditional expectation onto $Q_J$, and the faithful GNS completions give $P=Q_J\rtimes\Gamma_J$. Strict outerness is now $Q_J'\cap P=\mathbb C$.
+\end{proof}
+
+For the corresponding deformation of a C$^*$-action and identification of its crossed product, see Neshveyev and Tuset \cite{ntdef}. Here the commutant computation proves minimality, and the support of $J$ gives an injective algebra containing $Q_J$. In particular the commutant argument itself requires no finiteness of $H$.
+
+There is a useful reduction to the subgroup supporting the twist. For any subgroup $H$, denote by $P_H=R\rtimes_{\sigma|_H}H$ the smaller crossed product, and by $\delta_H$ its dual coaction.
+
+\begin{prop}\label{prop:local}
+Suppose $J\in L(H)\bar\otimes L(H)$ is a unitary cocycle and the canonical trace of $H$ is bi-invariant for $\Delta_J$ on $L(H)$. Then the canonical trace of $\Gamma$ is bi-invariant on $L(\Gamma)$, and
+\[
+ P^{\delta_J}=P_H^{\,Ad(X)\delta_H}.
+\]
+In particular hyperfiniteness of the new fixed factor depends only on the restricted action of $H$ and on $J$. If $H$ is amenable, the conclusion of Theorem \ref{thm:bernoulli} holds.
+\end{prop}
+
+\begin{proof}
+The expectation argument of Proposition \ref{prop:gj} gives the Haar identities on every $g\notin H$, while the hypothesis gives them on $H$. Thus the twist of $L(\Gamma)$ is a compact quantum group, with tracial Haar state. The proof of Theorem \ref{thm:bernoulli} gives minimality and a genuine action on the fixed factor. Fourier support puts the fixed factor in $P_H$, where the deformed coaction is exactly $Ad(X)\delta_H$ followed by the inclusion of its last leg. This proves the equality. For amenable $H$, injectivity of $P_H$ gives hyperfiniteness as before.
+\end{proof}
+
+For finite $H$, the equality places $Q_J$ in the basic construction of the group subfactor $R^H\subset R$. Its position in that tower has the following numerical consequence.
+
+\begin{prop}\label{prop:finite-index}
+For any twist supported on a finite subgroup $H$ one has irreducible inclusions $R^H\subset Q_J\subset R\rtimes H$, with
+\[
+ [Q_J:R^H]=[R\rtimes H:Q_J]=|H|.
+\]
+Both inclusions are inclusions of hyperfinite factors.
+\end{prop}
+
+\begin{proof}
+Every $x\in R^H$ commutes with $\lambda(L(H))$ and has $\delta(x)=x\otimes1$, hence belongs to $Q_J$. The upper inclusion is irreducible by minimality applied with $\Gamma=H$ and Proposition \ref{prop:local}. For the lower one, Fourier expansion and $(R^H)'\cap R=\mathbb C$ give $(R^H)'\cap P_H=\lambda(L(H))$. On this copy of $L(H)$ the deformed coaction is its coproduct. An element with $\Delta_J(z)=z\otimes1$ is scalar by applying the Haar state to the second leg. Hence $(R^H)'\cap Q_J=\mathbb C$.
+
+For the upper index take the unitary eigenmatrices $U_\pi$ in the reconstruction for $P_H$. With $E:P_H\to Q_J$ the Haar expectation, Schur orthogonality gives
+\[
+ E((U_\pi)_{ij}(U_\rho)_{kl}^*)
+ =\frac{\delta_{\pi\rho}\delta_{ik}\delta_{jl}}{d_\pi}1
+\]
+for all irreducibles and all their matrix entries. Thus the entries of $\sqrt{d_\pi}U_\pi$, taken over all $\pi$, form an orthonormal left $Q_J$-basis. They span by the spectral row argument. The resulting module dimension is $\sum_\pi d_\pi^2=\dim L(H)=|H|$. The expectation is trace preserving by Proposition \ref{prop:dual} applied to the reconstructed action. Finally $[P_H:R]=[R:R^H]=|H|$ for the original outer group action, so multiplicativity gives the lower index.
+\end{proof}
+
+When $H=A$ is finite abelian we can describe $Q_J$ directly. Write $\psi$ for the cocycle on $\widehat A$, let $\widehat\sigma$ denote the dual action on $R\rtimes A$, and set $u_\chi=\lambda(\psi(\cdot,\chi))\in L(A)$. Then we have the following fixed point formula.
+
+\begin{prop}\label{lem:qj}
+We have $Q_J=(R\rtimes A)^\theta$, where $\theta_\chi=Ad(u_\chi)\widehat\sigma_\chi$ is an outer action of $\widehat A$. Moreover $R^A\subset Q_J$ and $(R^A)'\cap P=\lambda(L(A))$.
+\end{prop}
+
+\begin{proof}
+By the support computation, it suffices to restrict $\delta_J$ to $R\rtimes A$. On $L(A)$ the twisted coproduct is the original one. Evaluating the last leg of the restricted coaction at $\chi$ gives $\theta_\chi$, proving the fixed point formula and the action identity. If $\widehat\sigma_\chi$ were inner, its implementer would commute with $R$ and hence be scalar, so $\chi=1$. Inner perturbation preserves outerness for each $\chi\ne1$. Also $R^A$ commutes with $L(A)$, giving the inclusion.
+
+If $z=\sum_g x_g\lambda(g)$ commutes with $R^A$, then $x_g\sigma_g(y)=yx_g$ for $y\in R^A$. Irreducibility of $R^A\subset R$ makes $x_gx_g^*$ scalar, so every nonzero $x_g$ is a scalar multiple of a unitary $v$. Now $Ad(v)\sigma_g$ fixes $R^A$ pointwise. The finite-group Galois correspondence of Izumi, Longo and Popa \cite{ilp} gives $Ad(v)\sigma_g=\sigma_a$ for some $a\in A$. Outerness forces $g=a$, and the surviving coefficient commutes with $R^A$, hence is scalar. Conversely $\lambda(L(A))$ commutes with $R^A$.
+\end{proof}
+
+For finite $H$, $\Gamma_J$ is amenable exactly when $\Gamma$ is amenable. Indeed coamenability of $G_J$ means continuity of its counit on its reduced algebra. Proposition \ref{prop:gj} identifies these with the original group counit and $C_r^*(\Gamma)$. The symmetry on modules for the twisted group algebra is the transported flip, given by the triangular structure $J_{21}J^*$. The ordinary flip need not intertwine the twisted tensor square. The distinction can be seen concretely in the following example.
+
+\begin{thm}\label{thm:separate}
+There exists a hyperlinear discrete quantum group $\Gamma_J$ which is not a classical group and acts strictly outerly on $R$, although its compact dual has no inner faithful representation in $R$.
+\end{thm}
+
+\begin{proof}
+We specify the group used in the example. Take $D_0=\mathbb F_2[t,t^{-1}]$, and let $K_0$ be the group of block matrices
+\[
+ \begin{pmatrix}1&u&c\\0&B&v\\0&0&1\end{pmatrix},
+ \qquad B\in SL_3(D_0),\quad u\in D_0^{1\times3},\quad
+ v\in D_0^{3\times1},\quad c\in D_0 .
+\]
+In its central top right corner take $C=\{1+cE_{15}:c\in\mathbb F_2[t]\}$ and put $K=K_0/C$. This is Thom's first example \cite{thom}. It is finitely generated, has property (T), is locally embeddable into finite groups, and fails Kirchberg's factorization property. Thus it is sofic, while Kirchberg's theorem for Kazhdan groups \cite{kir,thom} excludes any embedding $K\to U(R)$. Put
+\[
+ A=\mathbb Z_2^2,\qquad \Gamma=K*A,\qquad
+ \psi(x,y)=(-1)^{x_1y_2}\quad(x,y\in\widehat A=\mathbb Z_2^2).
+\]
+Writing $a,b$ for the 2 standard generators of $A$, the twist has the concrete form
+\[
+ J=\frac12\big(1\otimes(1+b)+a\otimes(1-b)\big).
+\]
+Evaluation at $(x,y)$ gives precisely the bicharacter $\psi(x,y)$. Theorem \ref{thm:bernoulli} gives the required action. The group $\Gamma$ is sofic by the free product theorem of Elek and Szab\'o \cite{es}. Hence $L(\Gamma)$ embeds trace preservingly in $R^\omega$, and Proposition \ref{prop:gj} identifies it, with its trace, with $L^\infty(G_J)$. This proves hyperlinearity.
+
+Let $D=J_{21}^*J$. Its Fourier transform is $\overline{\psi(y,x)}\psi(x,y)$, which takes both values $1$ and $-1$. Cocommutativity at $g\in K-\{e\}$ would force $D$ to commute with $g\otimes g$. The supports of $D$ and $(g\otimes g)D(g\otimes g)^*$ lie in $A\times A$ and $(gAg^{-1})\times(gAg^{-1})$. These subgroups meet only at the identity by the reduced word form for $K*A$. Equality would make $D$ scalar, a contradiction. Thus the compact coproduct is not cocommutative.
+
+Finally an algebraic Drinfeld twist preserves inner faithfulness of a representation \cite{bbi}. Indeed the two-sided ideal $I\otimes\mathbb C[\Gamma]+\mathbb C[\Gamma]\otimes I$ is preserved by conjugation by $J$, and the twisted antipode differs from the original one by inner conjugation. Thus the Hopf $*$-ideals before and after the twist coincide. An inner faithful $R$-model would give an inner faithful representation of the original group algebra, hence an injective homomorphism $\Gamma\to U(R)$. Its restriction to $K$ is impossible.
+\end{proof}
+
+For the twist in this example we can identify the fixed factor inside the original crossed product. The computation works for any outer action of any countable group containing the same Klein four group.
+
+\begin{prop}\label{prop:klein}
+Let $A=\langle a,b\rangle=\mathbb Z_2^2$, put $R_\pm=\{x\in R:\sigma_a(x)=\pm x\}$, and use $J=(1\otimes(1+b)+a\otimes(1-b))/2$. Then
+\[
+ Q_J=R_+\oplus R_-\,\lambda(b),\qquad R\cap Q_J=R_+,\qquad
+ R\vee Q_J=R\rtimes\langle b\rangle .
+\]
+Moreover, the following is a commuting square:
+\[
+ \begin{matrix}
+ Q_J &\subset& R\rtimes\langle b\rangle\\
+ \cup && \cup\\
+ R_+ &\subset& R
+ \end{matrix}
+\]
+and all 4 inclusions in this square have index $2$.
+\end{prop}
+
+\begin{proof}
+Proposition \ref{lem:qj} computes $Q_J$ inside $R\rtimes A$. For $\chi=(i,j)\in\widehat A$ we have $u_\chi=\lambda(a)^j$. Hence on the Fourier coefficient $x_g\lambda(g)$ the automorphism $\theta_\chi$ sends $x_g$ to $\chi(g)\sigma_a^j(x_g)$ and leaves the group label $g$ fixed. The character $(1,0)$ first restricts $g$ to $1,b$. The character $(0,1)$ then keeps the even part of $x_1$ and the odd part of $x_b$. This proves the direct sum formula and the intersection assertion.
+
+The join contains $R$ and $R_-\lambda(b)$. Since $\sigma_a$ is outer there is a nonzero $x\in R_-$. The weakly closed two-sided ideal generated by $x$ is $R$, so the weak closure of the linear span of $Rx\lambda(b)R$ is $R\lambda(b)$. This proves the assertion about the join. The trace preserving expectation onto $R$ sends $x_++x_-\lambda(b)$ to $x_+\in R_+$. It restricts to the expectation from $Q_J$ onto $R_+$, which proves the commuting square condition. Finally $[R:R_+]=[R\rtimes\langle b\rangle:R]=2$. Since $[R_+:R^A]=2$ and $[Q_J:R^A]=4$ by Proposition \ref{prop:finite-index}, the remaining 2 indices are also $2$.
+\end{proof}
+
+For arbitrary support the twist always exists as a locally compact quantum group by De Commer \cite{decom}. The following questions concern those twists for which it is compact, with tracial Haar state.
+
+\begin{question}\label{q:bernoulli}
+If a unitary cocycle on $L(\Gamma)$ gives a compact quantum group with tracial Haar state, for which outer actions of the group on $R$ does the deformed dual action have hyperfinite fixed points? Which discrete quantum groups arise as duals of such twists of group von Neumann algebras?
+\end{question}
+
+Finite algebraic twists and their triangular structures are studied by Etingof and Gelaki \cite{eg}. For measurable twists the proof above isolates the role of the subgroup supporting the cocycle.
+
+\section{Closure under free products}
+\label{sec:closure}
+
+Let us denote by $\mathcal C$ the class of discrete quantum groups $\widehat G$ which act strictly outerly on $R$, that is, for which Question (3) has a positive answer. By the results above, $\mathcal C$ contains the discrete groups, the amenable discrete quantum groups, the duals $\widehat G$ having a faithful corepresentation in $R$, and the twisted discrete groups $\Gamma_J$ from Section 7. Since strict outerness is equivalent to freeness, which is a condition on each block of $l^\infty(\widehat G)$, separately, $\mathcal C$ has some simple closure properties. Recall that a discrete quantum subgroup $\widehat H\subset\widehat G$ corresponds to a Hopf $*$-subalgebra $Pol(H)\subset Pol(G)$, and that we have then ${\rm Irr}(H)\subset{\rm Irr}(G)$, and $l^\infty(\widehat H)=p_Hl^\infty(\widehat G)$, with $p_H=\sum_{\alpha\in{\rm Irr}(H)}p_\alpha$, the map $\pi:x\to p_Hx$ intertwining the comultiplications.
+
+\begin{prop}\label{prop:subgroups}
+If $\widehat G$ has a strictly outer action, or cocycle action, on a ${\rm II}_1$ factor $Q$, then so does any discrete quantum subgroup $\widehat H\subset\widehat G$. In particular, $\mathcal C$ is closed under taking discrete quantum subgroups.
+\end{prop}
+
+\begin{proof}
+Given a cocycle action $(\beta,w)$ of $\widehat G$ on $Q$, the pair $((id\otimes\pi)\beta,(id\otimes\pi\otimes\pi)(w))$ is a cocycle action of $\widehat H$ on $Q$, injectivity coming from the fact that the counit factorizes through $\pi$. Its blocks are the maps $\beta_\alpha$ with $\alpha\in{\rm Irr}(H)$, so it is free when $(\beta,w)$ is free, and we can conclude by Lemma \ref{lem:free}.
+\end{proof}
+
+The direct products are dealt with as follows, by using the fact that the crossed products by $\widehat G_1\times\widehat G_2$, which is the dual of $G_1\times G_2$, are tensor products of crossed products.
+
+\begin{prop}\label{prop:products}
+If $\widehat G_1,\widehat G_2$ act strictly outerly on ${\rm II}_1$ factors $Q_1,Q_2$, then $\widehat G_1\times\widehat G_2$ acts strictly outerly on $Q_1\bar\otimes Q_2$. In particular, $\mathcal C$ is closed under finite direct products.
+\end{prop}
+
+\begin{proof}
+With $P_i=Q_i\rtimes\widehat G_i$, the crossed product of $Q_1\bar\otimes Q_2$ by the product action is $P=P_1\bar\otimes P_2$. If $z\in P$ commutes with $Q_1\bar\otimes Q_2$, then for any $\varphi\in(P_2)_*$ the slice $(id\otimes\varphi)(z)$ commutes with $Q_1$, so it is a scalar, because $Q_1'\cap P_1=\mathbb C$. Thus $z=1\otimes z_2$, with $z_2\in Q_2'\cap P_2=\mathbb C$. The last assertion follows from $R\bar\otimes R\simeq R$.
+\end{proof}
+
+Summarizing, $\mathcal C$ contains the discrete quantum subgroups of the products of discrete groups, amenable discrete quantum groups, duals with models in $R$, and twisted discrete groups. Note that the Hopf $*$-subalgebras of the twisted group algebras are not a priori twisted group algebras, so the subgroup operation might produce new examples. We now consider free products in the sense of Wang \cite{wa1}. The free product $\widehat G_1*\widehat G_2$ is the dual of $G_1\,\hat*\,G_2$, with $Pol(G_1\,\hat*\,G_2)=Pol(G_1)*Pol(G_2)$, and its irreducible corepresentations correspond to the alternating words in the nontrivial irreducible corepresentations of the factors \cite{wa1}.
+
+\begin{prop}\label{prop:freeactions}
+Given actions $\beta_1,\beta_2$ of $\widehat G_1,\widehat G_2$ on a von Neumann algebra $Q$, there is a unique action $\beta$ of $\widehat G_1*\widehat G_2$ on $Q$ whose restrictions to the subgroups $\widehat G_1,\widehat G_2$ are $\beta_1,\beta_2$.
+\end{prop}
+
+\begin{proof}
+An action $\beta$ of $\widehat G$ on $Q$ is the same as a structure of $Pol(G)$-module $*$-algebra on $Q$, given by $a\rhd x=(id\otimes a)\beta(x)$, with the elements of $Pol(G)$ viewed as normal functionals on $l^\infty(\widehat G)$, satisfying $a\rhd(xy)=(a_{(1)}\rhd x)(a_{(2)}\rhd y)$, the compatibility with the involution, and normality. Indeed, $\beta$ can be recovered from its blocks $\beta_\alpha(x)=\sum_{ij}(u^\alpha_{ij}\rhd x)\otimes e_{ij}$, which are normal unital $*$-morphisms, by the module algebra axioms, and the coaction condition is dual to the module condition. Since $Pol(G_1)*Pol(G_2)$ is the free product of algebras, the 2 module structures extend uniquely to a module structure of $Pol(G_1)*Pol(G_2)$, and the module algebra conditions, being multiplicative in $a$, hold on the products of generators, and so everywhere. For an alternating word, its block is obtained by applying the component block maps successively to matrix entries and ordering the tensor legs. It is therefore a normal unital $*$-homomorphism. These blocks are contractive, so their product defines a normal map into $Q\bar\otimes l^\infty(\widehat G_1*\widehat G_2)$, as required.
+\end{proof}
+
+The extended action can fail to be free. For instance, if both factors are $\mathbb Z_2$ acting by the same outer involution, the product of their 2 generators acts trivially. We now show that a generic conjugation eliminates this obstruction. We give $Aut(R)$ its usual topology of pointwise convergence in $\|\cdot\|_2$.
+
+\begin{thm}\label{thm:freeprod}
+Suppose $\widehat G_1$ and $\widehat G_2$ act strictly outerly on $R$ by $\beta_1$ and $\beta_2$. For a dense $G_\delta$ set of $\vartheta\in Aut(R)$, the free product action extending $\beta_1$ and $(\vartheta\otimes id)\beta_2\vartheta^{-1}$ is strictly outer.
+\end{thm}
+
+\begin{proof}
+For either action $\beta$ and a finite dimensional unitary representation $\pi$ of the compact dual, let $H_\pi=L^2(R)\otimes\mathbb C^{d_\pi}$ be the column bimodule. The right action is entrywise and the left action is through $\beta_\pi:R\to R\otimes M_{d_\pi}$. Intertwiners of representations act on the columns by scalar matrices. The coaction identity identifies the fusion of 2 columns with the column for the tensor product, in reversed order with this left action convention. Indeed the left action on $H_\pi\otimes_R H_\rho$ is obtained by applying $\beta_\rho$ to the entries of $\beta_\pi$. Direct sums and the tensor unit are preserved. In particular the conjugate equations pass to the bimodules, so the columns are bifinite and $H_{\bar\pi}$ is conjugate to $H_\pi$.
+
+An $R$-bimodule map from $L^2(R)$ to $H_\pi$ is a bounded column $b$ over $R$ such that $\beta_\pi(x)b=bx$. A nonzero such column is equivalent to a nonzero matrix intertwiner in Definition \ref{def:free}, by inserting the column in a matrix or extracting a nonzero column. By Lemma \ref{lem:free} the dimension of this intertwiner space is zero for nontrivial irreducible $\pi$, and is one for the trivial representation. Frobenius reciprocity and the decomposition of $\rho\otimes\bar\pi$ therefore give
+\[
+ \dim Hom_{R-R}(H_\pi,H_\rho)=\delta_{\pi\rho}
+\]
+for irreducible $\pi,\rho$. Thus their classes form the irreducible basis of a countable fusion subalgebra of the fusion algebra of bifinite $R$-bimodules.
+
+Apply Vaes's generic freeness theorem \cite{vfree} to the 2 fusion subalgebras. Conjugation of $\beta_2$ by $\vartheta$ conjugates its bimodule category by the corresponding automorphism bimodule. For a dense $G_\delta$ set of $\vartheta$, every alternating product of nonunit irreducibles is irreducible and different from the unit. By Wang's description of the free product \cite{wa1} these products, in the column order above, are exactly the bimodules of the nontrivial irreducible words for the action of Proposition \ref{prop:freeactions}. Thus none admits a nonzero intertwiner from the unit, and Lemma \ref{lem:free} proves strict outerness.
+\end{proof}
+
+There is also a countable version of the closure assertion. The conjugations can be chosen successively and every irreducible word occurs at a finite stage.
+
+\begin{cor}\label{cor:countfree}
+If each member of a countable family of discrete quantum groups acts strictly outerly on $R$, then their free product acts strictly outerly on $R$. Given an action of each factor, the restrictions can be chosen conjugate to those actions.
+\end{cor}
+
+\begin{proof}
+Keep the first action and use Theorem \ref{thm:freeprod} at each step to conjugate the next one. This produces compatible free actions of all finite initial free products. Their module actions agree on overlaps and define an action of the algebraic free product on $R$, by the same block construction as in Proposition \ref{prop:freeactions}. Each irreducible word lies in a finite initial product, so its block is free. Lemma \ref{lem:free} gives the assertion.
+\end{proof}
+
+\section{Residual finiteness and examples}
+\label{sec:examples}
+
+The representations required by Theorem \ref{thm:a} are infinite dimensional in general. The simplest source for them is the residual finiteness property, which is as follows.
+
+\begin{defn}
+The discrete dual $\widehat G$ is called residually finite if the finite dimensional representations of $Pol(G)$ separate its points.
+\end{defn}
+
+This algebraic residual finiteness is also called maximal almost periodicity. Falguières and Raum \cite{fra} used a separating family of representations and Vaes's criterion to construct the strictly outer action. We recall their argument.
+
+\begin{prop}\label{prop:rf}
+If $\widehat G$ is residually finite, then $C(G)$ has a representation in $R$ which is injective on $Pol(G)$, and in particular inner faithful.
+\end{prop}
+
+\begin{proof}
+The space $Pol(G)$ has countable dimension, so there is a sequence of finite dimensional representations $\pi_n:C(G)\to M_{k_n}(\mathbb C)$ such that the sum $\pi=\oplus_n\pi_n$ is injective on $Pol(G)$. By choosing weights $t_n>0$ with $\sum_nt_nk_n=1$, the algebra $\oplus_nM_{k_n}(\mathbb C)$ becomes a finite von Neumann algebra with a faithful normal trace, which embeds into $R$ in a trace preserving way. Since $\ker\pi\cap Pol(G)=\{0\}$ contains the Hopf ideal of Theorem \ref{thm:hopfimage}, this ideal is trivial.
+\end{proof}
+
+The residually finite case includes finite quantum groups, whose algebras are finite dimensional Hopf C$^*$-algebras, and the inner linear case, in which a single finite dimensional representation is inner faithful \cite{abi,nat}. The latter assertion follows from the word criterion of Theorem \ref{thm:hopfimage}, since all the word representations are finite dimensional. For $S_N^+$ a single inner faithful flat representation in $M_N(\mathbb C)$ is constructed for $N\ne4$ in \cite{bgp}, which also gives a pair sufficing at $N=4$. A single rank-one Pauli fiber already has full Hopf image at $N=4$ by \cite{bop}. There are also inner faithful representations in $M_4(\mathbb C)$ with rational entries for every $N\geq4$ by \cite{cl}.
+
+In practice, for $S_N^+$, the inner faithfulness of a given model can be checked with fixed vectors only, without generation results, as follows. For a partition $p$ of $\{1,\ldots,k\}$ we denote by $\xi_p\in(\mathbb C^N)^{\otimes k}$ the sum of the basis vectors $e_{i_1}\otimes\ldots\otimes e_{i_k}$ with $i$ constant on the blocks of $p$.
+
+\begin{prop}\label{prop:fixed}
+Let $N\geq4$, and let $\pi:C(S_N^+)\to B$ be a representation. Then $\pi$ is inner faithful if and only if, for any $k\geq1$, the vectors $\xi\in(\mathbb C^N)^{\otimes k}$ satisfying $(id\otimes\pi)(u^{\otimes k})(\xi\otimes1)=\xi\otimes1$ are linear combinations of the vectors $\xi_p$, with $p$ noncrossing.
+\end{prop}
+
+\begin{proof}
+Let $H\subset S_N^+$ be the Hopf image. If $\xi$ is fixed by $(id\otimes\pi)(u^{\otimes k})$, then by Theorem \ref{thm:hopfimage}, applied to the corepresentation $u^{\otimes k}$, it is fixed by $u^{\otimes k}$ in $C(H)$, and the converse is clear. Thus the space in the statement is the fixed point space of $u^{\otimes k}$ over $H$, which contains the fixed point space over $S_N^+$, spanned by the vectors $\xi_p$ with $p$ noncrossing \cite{ba2}. Since $u=\bar u$, the Frobenius isomorphisms identify all the spaces ${\rm Hom}(u^{\otimes k},u^{\otimes l})$ with fixed point spaces, so equality for any $k$ means that $H$ and $S_N^+$ have the same Tannakian category, and so $H=S_N^+$ by \cite{wo2}.
+\end{proof}
+
+The duals of $O_N^+$ and $U_N^+$ are residually finite for $N\ne3$ by Chirvasitu \cite{ch1}, and for $N=3$ by \cite{ch2}. For $S_N^+$ and $H_N^{s+}$ in rank $N\ge4$ this is due to Brannan, Chirvasitu and Freslon \cite{bcf}. For $N=2,3$ we have $S_N^+=S_N$. In these ranks the proof for $H_N^{s+}$ starts with the finite dimensional $C(S_N)$. For $s<\infty$ adjoin one copy of $\mathbb C[\mathbb Z_s]$ for each row, making it commute with the finite dimensional algebra generated by that row of the permutation matrix. At each step a result from \cite{bcf} preserves residual finite dimensionality, and the resulting presentation is that of $H_N^{s+}$. The case $s=\infty$ follows by topological generation by the finite-$s$ cases, also from \cite{bcf}. At $N=1$ the dual is cyclic, with $\mathbb Z$ allowed. Here are the 2 fixed point inclusions giving the Temperley-Lieb examples.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$G$&Residual finiteness&Inclusion&Index&Standard invariant\\
+\hline
+$S_N^+$, $N\geq4$&\cite{bcf}&$\mathbb C\subset\mathbb C^N$&$N$&Temperley-Lieb \cite{ba2}\\
+\hline
+$O_N^+$, $N\geq2$&\cite{ch1,ch2}&$\mathbb C\subset M_N$&$N^2$&Temperley-Lieb \cite{ba1}\\
+\hline
+\end{tabular}
+\end{center}
+
+\smallskip
+
+Kitamura \cite{kit} constructs, for every residually finite dual in our setting, an outer action on $M_{d^\infty}$, for any $d\geq2$, whose extension to the tracial weak closure $R$ is outer. He also obtains the integer-index conclusion below. Combining residual finiteness with the fixed point description gives the following formulation.
+
+\begin{thm}\label{thm:b}
+For $N\geq1$ and $s\in\mathbb N\cup\{\infty\}$, the quantum groups $S_N^+$, $O_N^+$, $U_N^+$, $H_N^{s+}$ act minimally on ${\rm II}_1$ factors with fixed point algebra $R$, and their duals act strictly outerly on $R$. In particular, for any integer $N\geq4$ there is a subfactor of $R$ of index $N$ with Temperley-Lieb standard invariant.
+\end{thm}
+
+\begin{proof}
+This follows from the above residual finiteness results, via Proposition \ref{prop:rf} and Theorem \ref{thm:a}. For $S_N^+$ one can use as well the finite dimensional models from \cite{bgp,cl}, which give product type actions. For the last assertion, we use the action of $S_N^+$ on $\mathbb C\subset\mathbb C^N$, and Theorem \ref{thm:consequence}.
+\end{proof}
+
+\section{Obstructions to inner faithful models}
+\label{sec:open}
+
+We have seen in Theorem \ref{thm:separate} that a strictly outer action on $R$ can exist when there is no inner faithful model in $R$. We first identify a necessary condition on models which is already stronger than hyperlinearity. We then give a group dual inside $S_5^+$ for which the model is impossible.
+
+For a tracial state $\tau$ on a unital separable C$^*$-algebra $A$, amenability means that there are unital completely positive maps $f_n:A\to M_{k_n}$ satisfying
+\[
+ tr_{k_n} f_n(a)\to\tau(a),\qquad
+ \|f_n(ab)-f_n(a)f_n(b)\|_{2,tr_{k_n}}\to0
+\]
+for all $a,b\in A$. Kirchberg's factorization property (F) for $\widehat G$ means that the Haar trace is amenable on the full algebra $C(G)$, as in Bhattacharya, Brannan, Chirvasitu and Wang \cite{bbcw}. Hyperlinearity means that $(L^\infty(G),h)$ embeds trace preservingly in $R^\omega$.
+
+Wang \cite{sim} extended the finite dimensional Haar-state formula of \cite{bfs} to Hopf images of representations into any unital target with a faithful state. We include the short proof in the tracial case used here.
+
+\begin{prop}\label{prop:cesaro}
+Let $\pi:C(G)\to M$ be an inner faithful representation into a von Neumann algebra with a faithful normal trace $\tau$, and set $\varphi=\tau\pi$. Then for any $x\in Pol(G)$ we have
+\[
+h(x)=\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\varphi^{*k}(x),
+\]
+that is, the Haar state is the Ces\`aro limit of the convolution powers of $\varphi$.
+\end{prop}
+
+\begin{proof}
+It is enough to check the formula on the coefficients of each $u^\alpha$. The matrix $T=(\varphi(u^\alpha_{ij}))_{ij}$ is the slice of the unitary $U=(\pi(u^\alpha_{ij}))_{ij}\in M_{d_\alpha}(M)$ by the trace, so it is a contraction, and its powers are the corresponding matrices for $\varphi^{*k}$. By the mean ergodic theorem, the averages $\frac{1}{n}\sum_{k=1}^nT^k$ converge to the orthogonal projection onto the space of vectors fixed by $T$. Assume that $T\xi=\xi$, with $\|\xi\|=1$, and set $\eta=U\xi-\xi$, with $\xi$ viewed as a column of scalars in $M$. We have then
+\[
+\tau(\eta^*\eta)=\tau(\xi^*U^*U\xi)-2Re\,\tau(\xi^*U\xi)+\tau(\xi^*\xi)=1-2+1=0,
+\]
+and so $U\xi=\xi$, by faithfulness of $\tau$. By Theorem \ref{thm:hopfimage} and inner faithfulness, we obtain $\sum_ju^\alpha_{ij}\xi_j=\xi_i$ in $Pol(G)$, so $\xi$ is a fixed vector of $u^\alpha$, and so $\alpha=1$. Thus the averages converge to $0$ for $\alpha\neq1$, and the limit agrees with $h$.
+\end{proof}
+
+The Cesàro averages can all be realized as traces of representations into $R$. This gives the following strengthening of the hyperlinearity obstruction.
+
+\begin{thm}\label{thm:c}
+If $C(G)$ has an inner faithful representation in $R$, then $\widehat G$ has Kirchberg's factorization property and is hyperlinear. If $\widehat G$ has property (T), such a representation exists if and only if $\widehat G$ is residually finite.
+\end{thm}
+
+\begin{proof}
+Let $\pi:C(G)\to R$ be inner faithful, with $R$ having trace $\tau$, put $\varphi=\tau\pi$, and consider the representations $\pi^{*k}=\pi^{\otimes k}\Delta^{(k)}$, with values in $R^{\bar\otimes k}\simeq R$, so that $\varphi^{*k}=\tau^{\otimes k}\pi^{*k}$. The finite von Neumann algebra $R_n=\oplus_{k=1}^nR^{\bar\otimes k}$, with trace $\tau_n=\frac{1}{n}\sum_k\tau^{\otimes k}$, embeds into $R$ in a trace preserving way. Thus $\rho_n=\oplus_{k=1}^n\pi^{*k}$ can be regarded as a representation $\rho_n:C(G)\to R$, with $\tau\rho_n=\frac{1}{n}\sum_{k=1}^n\varphi^{*k}$. Given a free ultrafilter $\omega$, the representation $\rho=(\rho_n)_n$ of $C(G)$ into $R^\omega$ satisfies then $\tau_\omega\rho=h$ on $Pol(G)$, by Proposition \ref{prop:cesaro}, and so on $C(G)$, by continuity. Thus the von Neumann algebra generated by $\rho(C(G))$ is isomorphic to $L^\infty(G)$, in a trace preserving way, proving hyperlinearity.
+
+Choose an increasing sequence of full matrix algebras with weakly dense union in $R$, and let $E_m$ be the trace preserving expectations onto them. For any representation $\rho:C(G)\to R$, the maps $E_m\rho$ preserve $\tau\rho$ after applying the normalized matrix traces. They asymptotically multiply in trace $2$-norm because $E_m(x)\to x$ in that norm and $\|E_m(x)\|\leq\|x\|$. Thus $\tau\rho$ is amenable. Applying this to $\rho_n$ and using weak-$*$ closedness of the amenable traces on $C(G)$ proves amenability of $h$. This is also the convolution argument used for residually finite duals in \cite{bbcw}.
+
+For property (T) duals, (F) implies residual finiteness by \cite{bbcw}. Conversely Proposition \ref{prop:rf} constructs the required representation whenever the dual is residually finite.
+\end{proof}
+For ordinary discrete groups, a faithful corepresentation in $R$ is simply an embedding into its unitary group. Thus the group $K$ of Theorem \ref{thm:separate} already shows that hyperlinearity does not suffice. The factorization property locates the obstruction for the nonclassical example as well.
+
+\begin{prop}\label{prop:factor-twist}
+For a finite subgroup twist of a group $\Gamma$ as in Proposition \ref{prop:gj}, the discrete quantum group $\Gamma_J$ has (F) if and only if $\Gamma$ has (F). In particular the hyperlinear quantum group constructed in Theorem \ref{thm:separate} fails (F).
+\end{prop}
+
+\begin{proof}
+The full algebra $C^*(\Gamma)$ and its Haar functional $\tau$ are the same before and after the twist by Proposition \ref{prop:gj}. Amenability of a trace depends only on this pair. In the example $\Gamma=K*\mathbb Z_2^2$, restriction of the canonical trace along $C^*(K)\to C^*(\Gamma)$ gives the canonical trace of $K$. Composing the approximating maps with this homomorphism would give (F) for $K$, contrary to Thom's theorem \cite{thom}.
+\end{proof}
+
+There is an obstruction even among the quantum subgroups of a fixed quantum permutation group. The size of the magic unitary can be kept equal to $5$ in the following construction.
+
+\begin{prop}\label{prop:obstruction}
+There is a compact quantum subgroup $G\subset S_5^+$ such that $C(G)$ has no inner faithful representation in $R$, although $\widehat G$ acts strictly outerly on $R$. One can take $G$ to be the compact dual of a finitely generated infinite simple group.
+\end{prop}
+
+\begin{proof}
+Schupp's embedding theorem \cite{sch} embeds the countable group $K$ of Thom into a simple group $\Lambda$ generated by elements $a,b$ of orders $2,3$, respectively. In $C^*(\Lambda)$ take the spectral projections
+\[
+ e_j=\frac{1+(-1)^ja}{2}\quad(j\in\mathbb Z_2),\qquad
+ f_j=\frac{1}{3}\sum_{k\in\mathbb Z_3}w^{-jk}b^k\quad(j\in\mathbb Z_3),
+ \qquad w=e^{2\pi i/3}.
+\]
+The circulant blocks $(e_{j-i})$ and $(f_{j-i})$ give a block diagonal $5\times5$ magic unitary. Its entries generate $C^*(\Lambda)$ since their Fourier sums recover $a,b$. Also $\Delta(f_m)=\sum_{p+q=m}f_p\otimes f_q$, and the same identity holds for the $e_m$. This defines a surjective compact quantum group morphism $C(S_5^+)\to C^*(\Lambda)$, in agreement with Bichon's description of group dual subgroups \cite{bic}.
+
+An inner faithful representation of $C^*(\Lambda)$ in $R$ would embed $\Lambda$ in $U(R)$. Restriction to $K$ contradicts Kirchberg's criterion \cite{kir,thom}. On the other hand $\Lambda$ has an outer Bernoulli shift on $R$, as in Section 7, so all 3 existence questions have positive answers for $G=\widehat\Lambda$. The argument uses no approximation assumption on $\Lambda$.
+\end{proof}
+
+The general existence problem for strictly outer actions on $R$ remains open. The example in Section 7 and the preceding proposition show why a proof for all discrete quantum groups would need a construction beyond inner faithful models. A separate question is whether one can always pass from existence of a cocycle action to existence of a genuine one.
+
+\begin{question}\label{q:cocycle}
+If a discrete quantum group admits a strictly outer cocycle action on $R$, does it admit a strictly outer genuine action on $R$?
+\end{question}
+
+Popa's examples \cite{pop} distinguish the much stronger problem of removing the cocycle of a specified action. For free products of finite quantum groups, Theorem \ref{thm:freeprod} already provides a genuine action. One can still ask whether every strictly outer cocycle action of such a free product on $R$ is exterior equivalent to a genuine action.
+
+Finally the product type construction leads to a finite dimensional question, motivated by the rational commuting squares in \cite{cl}.
+
+\begin{question}\label{q:explicit}
+For which $O_N^+$, $U_N^+$, $H_N^{s+}$ and quantum automorphism groups of finite quantum spaces can one find explicit inner faithful finite dimensional representations with rational entries on the specified generators?
+\end{question}
+
+A rational model together with rational finite dimensional coaction data would give an explicit starting point for the commuting square construction of Section 6.
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{abi} N. Andruskiewitsch and J. Bichon, Examples of inner linear Hopf algebras, {\em Rev. Un. Mat. Argentina} {\bf 51} (2010), 7--18.
+
+\bibitem{ba1} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre O(n), {\em C. R. Acad. Sci. Paris} {\bf 322} (1996), 241--244.
+
+\bibitem{ba2} T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763--780.
+
+\bibitem{ba4} T. Banica, Compact Kac algebras and commuting squares, {\em J. Funct. Anal.} {\bf 176} (2000), 80--99.
+
+\bibitem{ba3} T. Banica, Subfactors associated to compact Kac algebras, {\em Integral Equations Operator Theory} {\bf 39} (2001), 1--14.
+
+\bibitem{bbi} T. Banica and J. Bichon, Hopf images and inner faithful representations, {\em Glasg. Math. J.} {\bf 52} (2010), 677--703.
+
+\bibitem{bfs} T. Banica, U. Franz and A. Skalski, Idempotent states and the inner linearity property, {\em Bull. Pol. Acad. Sci. Math.} {\bf 60} (2012), 123--132.
+
+\bibitem{bgp} T. Banica and GPT 6.2, The modeling conjecture for quantum permutation groups, zenodo:24744939 (2026).
+
+\bibitem{bop} T. Banica and C. Opus, Higher invariants of complex Hadamard matrices, zenodo:24185801 (2026).
+
+\bibitem{bbcw} A. Bhattacharya, M. Brannan, A. Chirvasitu and S. Wang, Property (T), property (F) and residual finiteness for discrete quantum groups, {\em J. Noncommut. Geom.} {\bf 14} (2020), 567--589.
+
+\bibitem{bic} J. Bichon, Algebraic quantum permutation groups, {\em Asian-Eur. J. Math.} {\bf 1} (2008), 1--13.
+
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, {\em Adv. Math.} {\bf 363} (2020), 1--56.
+
+\bibitem{behy} M. Brannan, F. Elzinga, S.J. Harris and M. Yamashita, Crossed product equivalence of quantum automorphism groups of finite dimensional C$^*$-algebras, {\em Int. Math. Res. Not. IMRN} {\bf 2023}, no. 20 (2023), 17749--17787.
+
+\bibitem{cl} Chat 6.2 and Lynx 2.1, On Temperley-Lieb subfactors of R, zenodo:24990956 (2026).
+
+\bibitem{ch1} A. Chirvasitu, Residually finite quantum group algebras, {\em J. Funct. Anal.} {\bf 268} (2015), 3508--3533.
+
+\bibitem{ch2} A. Chirvasitu, Topological generation results for free unitary and orthogonal groups, {\em Internat. J. Math.} {\bf 31} (2020), 2050003.
+
+\bibitem{con} A. Connes, Classification of injective factors. Cases ${\rm II}_1$, ${\rm II}_\infty$, ${\rm III}_\lambda$, $\lambda\neq1$, {\em Ann. of Math.} {\bf 104} (1976), 73--115.
+
+\bibitem{decom} K. De Commer, Galois objects and cocycle twisting for locally compact quantum groups, {\em J. Operator Theory} {\bf 66} (2011), 59--106.
+
+\bibitem{drv} A. De Rijdt and N. Vander Vennet, Actions of monoidally equivalent compact quantum groups and applications to probabilistic boundaries, {\em Ann. Inst. Fourier} {\bf 60} (2010), 169--216.
+
+\bibitem{es} G. Elek and E. Szab\'o, On sofic groups, {\em J. Group Theory} {\bf 9} (2006), 161--171.
+
+\bibitem{ev} M. Enock and L. Vainerman, Deformation of a Kac algebra by an abelian subgroup, {\em Comm. Math. Phys.} {\bf 178} (1996), 571--596.
+
+\bibitem{eg} P. Etingof and S. Gelaki, A method of construction of finite-dimensional triangular semisimple Hopf algebras, {\em Math. Res. Lett.} {\bf 5} (1998), 551--561.
+
+\bibitem{fra} S. Falgui\`eres and S. Raum, Tensor C$^*$-categories arising as bimodule categories of ${\rm II}_1$ factors, {\em Adv. Math.} {\bf 237} (2013), 331--359.
+
+\bibitem{izu} M. Izumi, Non-commutative Poisson boundaries and compact quantum group actions, {\em Adv. Math.} {\bf 169} (2002), 1--57.
+
+\bibitem{ilp} M. Izumi, R. Longo and S. Popa, A Galois correspondence for compact groups of automorphisms of von Neumann algebras with a generalization to Kac algebras, {\em J. Funct. Anal.} {\bf 155} (1998), 25--63.
+
+\bibitem{jon} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1--25.
+
+\bibitem{jks} P. Joziak, P. Kasprzak and P.M. Soltan, Hopf images in locally compact quantum groups, {\em J. Math. Anal. Appl.} {\bf 455} (2017), 141--166.
+
+\bibitem{kir} E. Kirchberg, Discrete groups with Kazhdan's property T and factorization property are residually finite, {\em Math. Ann.} {\bf 299} (1994), 551--563.
+
+\bibitem{kit} K. Kitamura, Classifiable C$^*$-algebras have quantum symmetries, \href{https://arxiv.org/pdf/2609.16999}{arXiv:2609.16999} (2026).
+
+\bibitem{mto} T. Masuda and R. Tomatsu, Classification of minimal actions of a compact Kac algebra with amenable dual, {\em Comm. Math. Phys.} {\bf 274} (2007), 487--551.
+
+\bibitem{nat} S. Natale, Semisolvability of semisimple Hopf algebras of low dimension, {\em Mem. Amer. Math. Soc.} {\bf 186} (2007), no. 874.
+
+\bibitem{nt} S. Neshveyev and L. Tuset, Compact quantum groups and their representation categories, Soc. Math. France (2013).
+
+\bibitem{ntdef} S. Neshveyev and L. Tuset, Deformation of C$^*$-algebras by cocycles on locally compact quantum groups, {\em Adv. Math.} {\bf 254} (2014), 454--496.
+
+\bibitem{pop} S. Popa, On the vanishing cohomology problem for cocycle actions of groups on ${\rm II}_1$ factors, {\em Ann. Sci. Éc. Norm. Supér.} {\bf 54} (2021), 407--443.
+
+\bibitem{sch} P.E. Schupp, Embeddings into simple groups, {\em J. London Math. Soc.} {\bf 13} (1976), 90--94.
+
+\bibitem{sek} Y. Sekine, An analogue of Paschke's theorem for actions of compact Kac algebras, {\em Kyushu J. Math.} {\bf 52} (1998), 353--359.
+
+\bibitem{thom} A. Thom, Examples of hyperlinear groups without factorization property, {\em Groups Geom. Dyn.} {\bf 4} (2010), 195--208.
+
+\bibitem{ued} Y. Ueda, A minimal action of the compact quantum group $SU_q(n)$ on a full factor, {\em J. Math. Soc. Japan} {\bf 51} (1999), 449--461.
+
+\bibitem{ue2} Y. Ueda, Free product actions and their applications, in {\em Non-commutativity, infinite-dimensionality and probability at the crossroads}, QP--PQ: Quantum Probab. White Noise Anal. {\bf 16} (2003), 388--411.
+
+\bibitem{va2} S. Vaes, The unitary implementation of a locally compact quantum group action, {\em J. Funct. Anal.} {\bf 180} (2001), 426--480.
+
+\bibitem{vae} S. Vaes, Strictly outer actions of groups and quantum groups, {\em J. Reine Angew. Math.} {\bf 578} (2005), 147--184.
+
+\bibitem{vfree} S. Vaes, Factors of type ${\rm II}_1$ without non-trivial finite index subfactors, {\em Trans. Amer. Math. Soc.} {\bf 361} (2009), 2587--2606.
+
+\bibitem{vva} S. Vaes and L. Vainerman, Extensions of locally compact quantum groups and the bicrossed product construction, {\em Adv. Math.} {\bf 175} (2003), 1--101.
+
+\bibitem{wa1} S. Wang, Free products of compact quantum groups, {\em Comm. Math. Phys.} {\bf 167} (1995), 671--692.
+
+\bibitem{wa2} S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\bibitem{sim} S. Wang, $L_p$-improving convolution operators on finite quantum groups, {\em Indiana Univ. Math. J.} {\bf 65} (2016), 1609--1637.
+
+\bibitem{was} A. Wassermann, Coactions and Yang-Baxter equations for ergodic actions and subfactors, {\em London Math. Soc. Lect. Notes} {\bf 136} (1988), 203--236.
+
+\bibitem{wo1} S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\bibitem{wo2} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted SU(N) groups, {\em Invent. Math.} {\bf 93} (1988), 35--76.
+
+\bibitem{yao} T. Yamanouchi, Construction of an outer action of a finite-dimensional Kac algebra on the AFD factor of type ${\rm II}_1$, {\em Internat. J. Math.} {\bf 4} (1993), 1007--1045.
+
+\bibitem{ya1} T. Yamanouchi, The Connes spectrum for actions of compact Kac algebras and factoriality of their crossed products, {\em Hokkaido Math. J.} {\bf 28} (1999), 409--434.
+
+\bibitem{yam} T. Yamanouchi, On dominancy of minimal actions of compact Kac algebras and certain automorphisms in $Aut(A/A^\alpha)$, {\em Math. Scand.} {\bf 84} (1999), 297--319.
+\end{thebibliography}
+
+\end{document}
