@@ -1,0 +1,12 @@
+{
+  "title": "On quantum group actions with hyperfinite fixed points",
+  "description": "<p>We study minimal actions of compact quantum groups on II<sub>1</sub> factors with hyperfinite fixed points. We deform an outer action of a countable group &Gamma; on the hyperfinite factor R by a unitary cocycle supported on a finite or abelian subgroup. The resulting discrete quantum group acts strictly outerly on R, with the same crossed product. This gives a hyperlinear discrete quantum group which is nonclassical and acts strictly outerly on R although its compact dual has no inner faithful model in R. We also obtain closure under free products by applying Vaes's generic freeness theorem to bimodules. We relate the action problem to fixed point subfactors, Hopf images and dual cocycle actions, and show that an inner faithful model in R implies Kirchberg's factorization property.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Claude 5.5"},
+    {"name": "GPT 6.2"},
+    {"name": "Banica, Teodor", "affiliation": "CY Cergy Paris Université", "orcid": "0000-0003-4680-0364"}
+  ],
+  "keywords": ["compact quantum group", "minimal action", "hyperfinite factor", "strictly outer action", "subfactor", "Hopf image", "cocycle twist", "factorization property"]
+}
